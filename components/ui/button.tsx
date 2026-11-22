@@ -22,7 +22,7 @@ type ButtonProps = NativeButtonProps | LinkButtonProps;
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary text-white gap-[10px] hover:brightness-110 focus-visible:outline-primary",
+    "bg-primary text-white gap-[10px] hover:bg-[#02458B] focus-visible:outline-primary",
 
   outline:
     "border border-white/30 text-white gap-2 hover:border-white/60 hover:bg-white/[0.08] focus-visible:outline-white",
@@ -41,6 +41,7 @@ function getButtonClassName(variant: ButtonVariant, className: string) {
     font-primary text-base font-medium leading-4 tracking-[-0.32px] antialiased whitespace-nowrap
     outline-none focus-visible:outline-2 focus-visible:outline-offset-2
     active:translate-y-px
+    transition-colors duration-300
     disabled:pointer-events-none disabled:opacity-50
     ${variantClasses[variant]} ${className}`.replace(/\s+/g, " ");
 }

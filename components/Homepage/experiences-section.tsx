@@ -129,57 +129,57 @@ export function ExperiencesSection({
       />
     </Reveal>
 
-    <div className="experiences__grid">
-      {experiences.items.map((item, i) => (
-        <Reveal
-          as="article"
-          key={item.href}
-          className="experiences__card"
-          delay={(i % 3) * 150}
+   <div className="experiences__grid">
+  {experiences.items.map((item, i) => (
+    <Reveal
+      as="article"
+      key={item.href}
+      className="experiences__card"
+      delay={(i % 3) * 150}
+    >
+      <DriftMedia className="experiences__media">
+        <Link
+          href={item.href}
+          className="contents"
+          tabIndex={-1}
+          aria-hidden="true"
         >
-
-          <DriftMedia className="experiences__media">
-              <div className="experiences__drift">
-                <Image
-                  src={item.image}
-                  alt={`${item.title} experience in Nepal`}
-                  fill
-                  sizes="(min-width: 1024px) 437px, (min-width: 768px) 50vw, 100vw"
-                />
-              </div>
-              <div className="experiences__badge">
-                {item.trips_count} {item.trips_count === 1 ? "Trip" : "Trips"}
-              </div>
-            </DriftMedia>
-
-          {/* <div className="experiences__media">
+          <div className="experiences__drift">
             <Image
               src={item.image}
               alt={`${item.title} experience in Nepal`}
               fill
               sizes="(min-width: 1024px) 437px, (min-width: 768px) 50vw, 100vw"
             />
-            <div className="experiences__badge">
-              {item.trips_count} {item.trips_count === 1 ? "Trip" : "Trips"}
-            </div>
-          </div> */}
-
-          <div className="experiences__body">
-            <div className="experiences__text">
-              <h2>{item.title}</h2>
-              <p>{item.description}</p>
-            </div>
-
-            <div className="experiences__link">
-              <Link href={item.href}>
-                <span>{item.cta_label}</span>
-                <ArrowRight />
-              </Link>
-            </div>
           </div>
-        </Reveal>
-      ))}
-    </div>
+          <div className="experiences__badge">
+            {item.trips_count} {item.trips_count === 1 ? "Trip" : "Trips"}
+          </div>
+        </Link>
+      </DriftMedia>
+
+      <div className="experiences__body">
+        <div className="experiences__text">
+          <h2>
+            <Link href={item.href}>{item.title}</Link>
+          </h2>
+          <p>
+            <Link href={item.href} tabIndex={-1}>
+              {item.description}
+            </Link>
+          </p>
+        </div>
+
+        <div className="experiences__link">
+          <Link href={item.href}>
+            <span>{item.cta_label}</span>
+            <ArrowRight />
+          </Link>
+        </div>
+      </div>
+    </Reveal>
+  ))}
+</div>
 
     <Reveal className="experiences__cta">
       <Button href={experiences.cta.href}>{experiences.cta.label}</Button>
