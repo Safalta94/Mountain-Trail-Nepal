@@ -6,6 +6,7 @@ import { JourneysSection } from "@/components/Homepage/journeys-section";
 import { WhyTravelSection } from "@/components/Homepage/why-travel-section";
 import { LocalFavoritesSection } from "@/components/Homepage/local-favorites-section";
 import { TestimonialsSection } from "@/components/Homepage/testimonials-section";
+import { BlogSection } from "@/components/Homepage/blog-section";
 import {
   getHeaderData,
   getViberHref,
@@ -36,6 +37,7 @@ export default async function Home() {
       <WhyTravelSection why-travel={homepage?.why_travel} />  
       <LocalFavoritesSection localFavorites={homepage?.localFavorites} />
       <TestimonialsSection testimonials={homepage?.testimonials} />
+      <BlogSection blogs={homepage?.blogs} />
       </>
   );
 }

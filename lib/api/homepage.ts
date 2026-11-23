@@ -98,6 +98,26 @@ export type HomepageTestimonials = {
   }[];
 };
 
+export type HomepageBlogs = {
+  eyebrow: string;
+  title: string[];
+  description: string;
+  items: {
+    title: string;
+    excerpt: string;
+    image: string;
+    category: string;
+    date: string;
+    href: string;
+  }[];
+  cta: HomepageCta;
+};
+
+export type HomepageFooterLink = {
+  label: string;
+  href: string;
+  featured?: boolean;
+};
 
 export type HomepageData = {
   hero: HomepageHero;
@@ -107,6 +127,7 @@ export type HomepageData = {
   why_travel?: HomepageWhyTravel;
   localFavorites?: HomepageLocalFavorites;
   testimonials?: HomepageTestimonials;
+  blogs?: HomepageBlogs;
 
 };
 

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { SectionHeading } from "@/components/layouts/section";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
+import { LeafBloom } from "@/components/ui/lotus-bloom";
 import type { HomepageWhyTravel } from "@/lib/api/homepage";
 
 const FALLBACK_WHY_TRAVEL: HomepageWhyTravel = {
@@ -60,61 +61,74 @@ interface WhyTravelSectionProps {
 export function WhyTravelSection({
   whyTravel = FALLBACK_WHY_TRAVEL,
 }: WhyTravelSectionProps) {
+  const [activeIndex, setActiveIndex] = useState(0);
 
-const [activeIndex, setActiveIndex] = useState(0);
+  const [bloomKeys, setBloomKeys] = useState<Record<number, number>>({});
 
- return (
-  <section
-    id="why-travel"
-    className="why-travel__section"
-  >
-    <div className="container-small">
-    <div className="why-travel__inner">
-      <Reveal>
-      <SectionHeading
-        eyebrow={whyTravel.eyebrow}
-        title={whyTravel.title}
-        description={whyTravel.description}
-      />
-      </Reveal>
+  const activate = (index: number) => {
+    setActiveIndex(index);
+    setBloomKeys((prev) => ({ ...prev, [index]: (prev[index] ?? 0) + 1 }));
+  };
 
-      <div className="why-travel__grid">
-      {whyTravel.items.map((item, index) => {
-        const isActive = index === activeIndex;
-
-        return (
-          <Reveal key={item.title} className="h-full" delay={(index % 3) * 150}>
-            <div
-              tabIndex={0}
-              onMouseEnter={() => setActiveIndex(index)}
-              onFocus={() => setActiveIndex(index)}
-              className={`why-travel__card ${isActive ? "why-travel__card--active" : ""}`}
-            >
-              <div className="why-travel__leaf" aria-hidden="true">
-                <Image src="/images/why/leaf.svg" alt="" width={150} height={150} />
-              </div>
-
-              <div className="why-travel__icon">
-                <Image src={item.icon} alt="" width={24} height={24} />
-              </div>
-
-              <div className="why-travel__text">
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </div>
-            </div>
+  return (
+    <section id="why-travel" className="why-travel__section">
+      <div className="container-small">
+        <div className="why-travel__inner">
+          <Reveal>
+            <SectionHeading
+              eyebrow={whyTravel.eyebrow}
+              title={whyTravel.title}
+              description={whyTravel.description}
+            />
           </Reveal>
-        );
-      })}
-      </div>
 
-      <Reveal>
-      <Button href={whyTravel.cta.href} variant="primary">
-        {whyTravel.cta.label}
-      </Button>
-      </Reveal>
-    </div>
-    </div>
-  </section>
-);
+          <div className="why-travel__grid">
+            {whyTravel.items.map((item, index) => {
+              const isActive = index === activeIndex;
+
+              return (
+                <Reveal
+                  key={item.title}
+                  className="h-full"
+                  delay={(index % 3) * 150}
+                >
+                  <div
+                    tabIndex={0}
+                    onMouseEnter={() => activate(index)}
+                    onFocus={() => activate(index)}
+                    className={`why-travel__card ${
+                      isActive ? "why-travel__card--active" : ""
+                    }`}
+                  >
+                    <div className="why-travel__leaf" aria-hidden="true">
+                      <LeafBloom
+                        key={bloomKeys[index] ?? 0}
+                        play={bloomKeys[index] !== undefined}
+                        className="why-travel__leaf-svg"
+                      />
+                    </div>
+
+                    <div className="why-travel__icon">
+                      <Image src={item.icon} alt="" width={24} height={24} />
+                    </div>
+
+                    <div className="why-travel__text">
+                      <h3>{item.title}</h3>
+                      <p>{item.description}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
+
+          <Reveal>
+            <Button href={whyTravel.cta.href} variant="primary">
+              {whyTravel.cta.label}
+            </Button>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
 }

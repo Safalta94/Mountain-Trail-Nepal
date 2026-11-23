@@ -485,6 +485,24 @@ html {
 
 .journeys__body h3 {
   @apply font-primary text-trim text-[16px] font-normal leading-6 tracking-[-0.32px] text-heading md:text-lg lg:text-xl;
+  width: fit-content;
+  transition: color 400ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .journeys__body h3:hover {
+    color: var(--primary);
+  }
+}
+
+.journeys__card a:focus-visible .journeys__body h3 {
+  color: var(--primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journeys__body h3 {
+    transition: none;
+  }
 }
 
 .journeys__meta {
@@ -538,6 +556,8 @@ html {
   @apply bg-[#02458B];
 }
 
+/* Original leaf wrapper styling (unchanged) */
+
 .why-travel__leaf {
   @apply pointer-events-none absolute bottom-0 left-0 select-none opacity-0 transition-opacity duration-500 ease-out;
 }
@@ -545,6 +565,48 @@ html {
 .why-travel__card--active .why-travel__leaf {
   @apply opacity-10;
 }
+
+/* Leaf bloom
+   Not hovered yet  -> your original 3-leaf shape.
+   Hovered          -> leaf fades in showing ONLY the 1st leaf, then the
+                       2nd and 3rd leaf unfold from behind it (2s ease-in-out,
+                       staggered like the footer lotus). */
+
+.why-travel__leaf-svg {
+  display: block;
+  width: 150px; 
+  max-width: none;
+  height: auto;
+}
+
+.leaf__petal {
+  transform-origin: 0 0; 
+}
+
+.leaf--play .leaf__petal {
+  animation: leaf-bloom 2s ease-in-out var(--d, 0s) both;
+}
+
+@keyframes leaf-bloom {
+  from {
+    opacity: 0;
+    transform: rotate(var(--from, 0deg));
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf--play .leaf__petal {
+    animation: none;
+  }
+}
+
 
 .why-travel__icon {
   @apply relative z-10 flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#ECECEE] transition-colors duration-500 ease-out;
@@ -680,7 +742,11 @@ html {
 }
 
 .testimonials__quote-icon {
-  @apply opacity-40;
+  @apply flex shrink-0 items-start gap-[2.31px] opacity-40;
+}
+
+.testimonials__quote-icon img {
+  @apply h-[25.37px] w-[14.45px] max-w-none;
 }
 
 .testimonials__quote {
@@ -689,6 +755,7 @@ html {
 
 .testimonials__divider {
   @apply h-px w-full bg-black/10;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.6);
 }
 
 .testimonials__author {
@@ -704,7 +771,7 @@ html {
 }
 
 .testimonials__author-text {
-  @apply flex flex-col gap-1;
+  @apply flex flex-col gap-[14px];
 }
 
 .testimonials__author-text p {
@@ -719,12 +786,376 @@ html {
   @apply text-sm font-normal leading-[22px] text-body;
 }
 
-/* Navigation */
-
 .testimonials__nav {
   @apply mt-8 flex justify-center gap-3 md:mt-[52px];
 }
 
 .testimonials__btn {
   @apply flex size-[41px] items-center justify-center rounded-full border border-black/20 bg-white/20 text-[#171F28] transition-colors duration-300 hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white/20;
+}
+
+/* Blog Section */
+
+.blog__grid {
+  @apply grid w-full grid-cols-1 items-start gap-8 md:grid-cols-2 md:gap-6 lg:grid-cols-3;
+}
+
+.blog__card a {
+  @apply flex flex-col gap-6 lg:gap-8;
+}
+
+.blog__media {
+  @apply relative aspect-[437/283] w-full overflow-hidden rounded-br-[28px] lg:rounded-br-[40px];
+}
+
+.blog__media img {
+  @apply object-cover transition-transform duration-500;
+}
+
+@media (hover: hover) {
+  .blog__card:hover .blog__media img {
+    @apply scale-105;
+  }
+}
+
+.blog__body {
+  @apply flex flex-col gap-6 lg:gap-8;
+}
+
+.blog__text {
+  @apply flex flex-col gap-4 lg:gap-6;
+}
+
+.blog__content {
+  @apply flex flex-col gap-3 lg:gap-5;
+}
+
+.blog__meta {
+  @apply flex items-center gap-3;
+}
+
+.blog__meta p {
+  @apply font-primary text-trim text-[13px] font-medium uppercase leading-6;
+}
+
+.blog__category {
+  @apply text-[#02458B];
+}
+
+.blog__date {
+  @apply text-body opacity-[0.54];
+}
+
+.blog__content h3 {
+  @apply font-primary text-trim text-lg font-normal leading-6 tracking-[-0.32px] text-heading lg:text-xl;
+  width: fit-content;
+  transition: color 400ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .blog__card:hover .blog__content h3 {
+    color: var(--primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog__media img,
+  .blog__content h3,
+  .blog__link span::after,
+  .blog__link svg {
+    transition: none;
+  }
+}
+
+.blog__excerpt {
+  @apply font-primary text-trim text-base font-normal leading-6 text-body;
+}
+
+/* Read more: underline draws in, arrow glides right */
+
+.blog__link {
+  @apply inline-flex items-center gap-2 self-start font-primary text-trim text-sm font-medium uppercase leading-[26px] text-primary;
+}
+
+.blog__link span {
+  @apply relative inline-block leading-none;
+}
+
+.blog__link span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 900ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.blog__link svg {
+  transition: transform 900ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .blog__card:hover .blog__link span::after {
+    transform: scaleX(1);
+  }
+
+  .blog__card:hover .blog__link svg {
+    transform: translateX(5px);
+  }
+}
+
+.blog__card a:focus-visible .blog__link span::after {
+  transform: scaleX(1);
+}
+
+.blog__card a:focus-visible .blog__link svg {
+  transform: translateX(5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog__media img,
+  .blog__text h3,
+  .blog__link span::after,
+  .blog__link svg {
+    transition: none;
+  }
+}
+
+.blog__cta {
+  @apply mt-8 flex justify-center md:mt-10 lg:mt-[52px];
+}
+
+/* Site Footer */
+
+.footer__section {
+  @apply relative isolate overflow-hidden text-white;
+}
+
+.footer__media {
+  @apply absolute inset-0 -z-10;
+}
+
+.footer__media video,
+.footer__media img {
+  @apply size-full object-cover object-center;
+}
+
+.footer__overlay {
+  @apply absolute inset-0;
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0.15) 0%,
+    rgb(0 0 0 / 0.35) 45%,
+    rgb(10 8 24 / 0.92) 100%
+  );
+}
+
+.footer__container {
+  @apply flex flex-col items-center pt-16 pb-10 md:pt-[100px] md:pb-16;
+}
+
+.footer__container > div {
+  @apply w-full max-w-[922px];
+}
+
+/* Hero text + buttons */
+
+.footer__hero {
+  @apply mx-auto flex flex-col items-center gap-9 text-center md:gap-[52px];
+}
+
+.footer__hero-text {
+  @apply flex max-w-[600px] flex-col items-center;
+}
+
+.footer__eyebrow {
+  @apply font-primary text-trim mb-4 block text-[10px] font-semibold uppercase leading-5 tracking-[1.5px] md:mb-7 md:text-[11px] md:leading-7 md:tracking-[2px];
+}
+
+.footer__hero-text h2 {
+  @apply font-primary text-trim text-[30px] font-normal leading-[34px] tracking-[-1px] md:text-[44px] md:leading-[47px];
+}
+
+.footer__hero-text h2 span {
+  @apply block;
+}
+
+.footer__hero-text p {
+  @apply font-primary text-trim mt-5 text-sm leading-[22px] md:mt-9 md:text-base md:leading-6;
+}
+
+.footer__actions {
+  @apply flex flex-wrap items-center justify-center gap-3;
+}
+
+/* Newsletter card */
+
+.footer__newsletter {
+  @apply mt-12 flex flex-col gap-8 rounded-3xl border border-white/20 bg-white/[0.13] p-6 backdrop-blur-md md:mt-[76px] md:flex-row md:gap-[51px] md:p-9;
+}
+
+.footer__label {
+  @apply font-primary text-trim text-[10px] font-semibold uppercase leading-7 tracking-[2px] text-white md:text-[11px];
+}
+
+.footer__follow {
+  @apply flex shrink-0 flex-col gap-6 md:w-[216px] md:gap-8;
+}
+
+.footer__socials {
+  @apply flex gap-2;
+}
+
+.footer__socials a {
+  @apply flex size-12 items-center justify-center rounded-xl border border-white/20 bg-white/[0.16] text-white/60 transition-colors duration-300;
+}
+
+@media (hover: hover) {
+  .footer__socials a:hover {
+    @apply bg-white/[0.26] text-white;
+  }
+}
+
+.footer__socials a:focus-visible {
+  @apply bg-white/[0.26] text-white outline-2 outline-offset-2 outline-white;
+}
+
+.footer__subscribe {
+  @apply flex min-w-0 flex-1 flex-col gap-6 md:gap-8;
+}
+
+.footer__subscribe h3 {
+  @apply font-primary text-trim text-lg font-normal leading-6 tracking-[-0.32px] md:text-xl;
+}
+
+.footer__subscribe-form {
+  @apply flex flex-col gap-4;
+}
+
+.footer__form {
+  @apply flex flex-col gap-3 sm:flex-row sm:items-center;
+}
+
+.footer__form input {
+  @apply h-[53px] min-w-0 flex-1 rounded-xl border border-white/20 bg-white/[0.16] px-4 font-primary text-base text-white outline-none transition-colors duration-300 placeholder:text-white/50 focus-visible:border-white/60;
+}
+
+.footer__subscribe-form > p {
+  @apply font-primary text-trim text-xs leading-5 text-white/70;
+}
+
+.footer__subscribe-form > p a {
+  @apply underline underline-offset-2 transition-colors duration-300 hover:text-white;
+}
+
+/* Link columns */
+
+.footer__nav {
+  @apply mt-12 grid grid-cols-2 md:mt-[71px] md:grid-cols-[repeat(4,auto)] md:justify-between;
+}
+
+.footer__col {
+  @apply flex flex-col gap-6;
+}
+
+.footer__col ul {
+  @apply flex flex-col gap-[10px];
+}
+
+.footer__link {
+  @apply relative inline-flex items-center font-primary text-trim text-base leading-6 text-white/60 transition-colors duration-300;
+  /* clips the arrow on the left only (it waits outside the link), so
+     descenders (g, y, p) and the shifted text aren't cut off */
+  clip-path: inset(-6px -40px -6px 0);
+}
+
+.footer__link--featured {
+  @apply text-white;
+}
+
+/* Only transforms are animated, so the link's layout box never changes
+   size and nothing around it (columns, rows below) can move. */
+.footer__link-arrow {
+  @apply absolute left-0 top-1/2 size-4 -mt-2;
+  transform: translateX(-22px);
+  opacity: 0;
+  transition:
+    transform 500ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 300ms ease-out;
+}
+
+.footer__link span {
+  display: inline-block;
+  transition: transform 500ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .footer__link:hover {
+    @apply text-white;
+  }
+
+  .footer__link:hover .footer__link-arrow {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  .footer__link:hover span {
+    transform: translateX(22px);
+  }
+}
+
+.footer__link:focus-visible {
+  @apply text-white outline-2 outline-offset-4 outline-white;
+  clip-path: none;
+}
+
+.footer__link:focus-visible .footer__link-arrow {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.footer__link:focus-visible span {
+  transform: translateX(22px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer__link-arrow,
+  .footer__link span {
+    transition: none;
+  }
+}
+
+/* Bottom bar */
+
+.footer__bottom {
+  @apply mt-12 flex flex-col gap-6 border-t border-dashed border-white/20 pt-12 md:flex-row md:items-end md:justify-between md:pt-13;
+}
+
+.footer__copyright {
+  @apply flex flex-col gap-1;
+}
+
+.footer__copyright p {
+  @apply font-primary text-trim text-sm leading-[22px] text-white/60 pb-[6px];
+}
+
+.footer__legal {
+  @apply flex flex-wrap items-center gap-5;
+}
+
+.footer__legal a {
+  @apply font-primary text-trim text-sm leading-6 text-white/60 underline underline-offset-2 transition-colors duration-300 hover:text-white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer__socials a,
+  .footer__form input,
+  .footer__link,
+  .footer__legal a {
+    transition: none;
+  }
 }

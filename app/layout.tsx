@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import { BASE_URL } from "@/lib/config";
+import { SiteFooter } from "@/components/layouts/site-footer";
 import "./globals.css";
 
 const geist = Geist({
@@ -42,7 +43,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geist.variable} h-full`}>
-      <body className="font-primary">{children}</body>
+      <body className="font-primary">
+        {children}
+        <SiteFooter />
+      </body>
     </html>
   );
 }

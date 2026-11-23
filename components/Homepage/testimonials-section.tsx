@@ -83,12 +83,12 @@ function Stars({ rating }: { rating: number }) {
       aria-label={`Rated ${rating} out of 5`}
     >
       {Array.from({ length: full }).map((_, i) => (
-        <Image key={i} src={STAR_ICON} alt="" width={17} height={17} />
+        <Image key={i} src={STAR_ICON} alt="Star" width={17} height={17} />
       ))}
       {hasHalf && (
         <div className="testimonials__star-half">
-          <Image src={STAR_ICON} alt="" width={17} height={17} />
-          <Image src={STAR_ICON} alt="" width={17} height={17} />
+          <Image src={STAR_ICON} alt="Empty star" width={17} height={17} />
+          <Image src={STAR_ICON} alt="Half star" width={17} height={17} />
         </div>
       )}
     </div>
@@ -142,13 +142,20 @@ export function TestimonialsSection({
                   <div className="testimonials__content">
                     <div className="testimonials__top">
                       <Stars rating={item.rating} />
-                      <Image
-                        src={QUOTE_ICON}
-                        alt=""
-                        width={31}
-                        height={25}
-                        className="testimonials__quote-icon"
-                      />
+                      <div className="testimonials__quote-icon">
+                        <Image
+                          src={QUOTE_ICON}
+                          alt="Opening quotation mark"
+                          width={15}
+                          height={25}
+                        />
+                        <Image
+                          src={QUOTE_ICON}
+                          alt="Opening quotation mark"
+                          width={15}
+                          height={25}
+                        />
+                      </div>
                     </div>
                     <p className="testimonials__quote">
                       &ldquo;{item.quote}&rdquo;
@@ -161,7 +168,7 @@ export function TestimonialsSection({
                     <div className="testimonials__avatar">
                       <Image
                         src={item.avatar}
-                        alt={item.name}
+                        alt={`Portrait of ${item.name}`}
                         fill
                         sizes="44px"
                       />
