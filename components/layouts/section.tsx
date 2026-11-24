@@ -1,4 +1,8 @@
 import { cn } from "@/lib/utils";
+import { LettersSlideUp } from "@/components/ui/letters-slide-up";
+import { Reveal } from "@/components/ui/reveal";
+import { Fragment } from "react";
+
 
 type SectionProps = {
   id?: string;
@@ -56,43 +60,48 @@ export function SectionHeading({
       )}
     >
       {eyebrow ? (
-        <span
-          className={cn(
-            "text-trim mb-4 block font-primary text-[10px] font-semibold uppercase leading-5 tracking-[1.5px] text-body md:mb-7 md:text-[11px] md:leading-7 md:tracking-[2px]",
-            textClassName,
-            eyebrowClassName,
-          )}
-        >
-          {eyebrow}
-        </span>
+        <Reveal>
+          <span
+            className={cn(
+              "text-trim mb-5 block font-primary text-[10px] font-semibold uppercase leading-5 tracking-[1.5px] text-body md:mb-7 md:text-[11px] md:leading-7 md:tracking-[2px]",
+              textClassName,
+              eyebrowClassName,
+            )}
+          >
+            {eyebrow}
+          </span>
+        </Reveal>
       ) : null}
 
-      <h2
-        aria-label={lines.join(" ")}
+      <LettersSlideUp
+        as="h2"
         className={cn(
-          "text-trim font-secondary text-[30px] font-normal leading-[34px] tracking-[-0.5px] text-heading md:text-[44px] md:leading-[47px] md:tracking-[-1px]",
+          "text-trim font-secondary text-[30px] font-normal leading-[34px] tracking-[-0.5px] text-heading md:text-[44px] md:leading-[47px] md:tracking-[-1px] [&_*]:leading-[inherit]",
+          !inlineTitle && "[&>span]:!block",
           textClassName,
           titleClassName,
         )}
       >
         {lines.map((line, i) => (
-          <span key={i}>
-            {i > 0 && (inlineTitle ? " " : <br />)}
-            {line}
-          </span>
+          <Fragment key={i}>
+            {i > 0 && inlineTitle ? " " : null}
+            <span className={inlineTitle ? undefined : "block"}>{line}</span>
+          </Fragment>
         ))}
-      </h2>
+      </LettersSlideUp>
 
       {description ? (
-        <p
-          className={cn(
-            "text-trim mt-5 font-primary text-sm leading-[22px] tracking-normal text-body md:mt-9 md:text-base md:leading-6",
-            textClassName,
-            descriptionClassName,
-          )}
-        >
-          {description}
-        </p>
+        <Reveal delay={250}>
+          <p
+            className={cn(
+              "text-trim mt-5 font-primary text-sm leading-[22px] tracking-normal text-body md:mt-9 md:text-base md:leading-6",
+              textClassName,
+              descriptionClassName,
+            )}
+          >
+            {description}
+          </p>
+        </Reveal>
       ) : null}
     </div>
   );

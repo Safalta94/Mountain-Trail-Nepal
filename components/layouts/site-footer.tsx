@@ -4,19 +4,21 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { NewsletterForm } from "@/components/ui/newsletter-form";
+import { SectionHeading } from "@/components/layouts/section";
 import FooterBackground from "@/modules/shared/homepage/footer-background";
 
 type SocialPlatform = "facebook" | "instagram" | "youtube" | "x";
 
-type FooterLink = { label: string; href: string; featured?: boolean };
-
-type FooterColumn = { title: string; links: FooterLink[] };
+type FooterColumn = {
+  title: string;
+  links: { label: string; href: string }[];
+};
 
 type SiteFooterSettings = {
   background_image: string | null;
   background_video: string | null;
   eyebrow: string;
-  title: string[];
+  title: string | string[];
   description: string;
   newsletter_title: string;
   social_links: Partial<Record<SocialPlatform, string | null>>;
@@ -24,15 +26,13 @@ type SiteFooterSettings = {
   copyright_html: string | null;
 };
 
-/* ---------- Fallbacks (used until the API is connected) ---------- */
-
 const FALLBACK_IMAGE = "/images/footer-bg.jpg";
-const FALLBACK_VIDEO = "/images/footer-bg.mp4"; // set to "" to use only the photo
+const FALLBACK_VIDEO = "/images/footer-bg.mp4";
 const FALLBACK_EYEBROW = "Your next journey starts here";
 const FALLBACK_TITLE = ["Find your way to", "a more meaningful experience"];
 const FALLBACK_DESCRIPTION =
   "Whether you're looking for a peaceful retreat, a refreshing hike, or a journey through Nepal's beautiful landscapes and culture, we're here to help you plan it.";
-const FALLBACK_NEWSLETTER_TITLE = "Get Exclusive update updates, and adventures.";
+const FALLBACK_NEWSLETTER_TITLE = "Get exclusive updates and adventures.";
 const FALLBACK_SOCIAL_LINKS: Partial<Record<SocialPlatform, string | null>> = {
   facebook: "#",
   instagram: "#",
@@ -40,7 +40,6 @@ const FALLBACK_SOCIAL_LINKS: Partial<Record<SocialPlatform, string | null>> = {
   x: "#",
 };
 
-/** `{{year}}` is replaced with the current year at render time. */
 const FALLBACK_COPYRIGHT_HTML = `<p>&copy; {{year}} Mountain Trail. All Rights Reserved.</p>
 <p>Designed &amp; Developed by: <a href="https://www.genesiswtech.com/" target="_blank" rel="noopener noreferrer">Genesis Web Technology</a></p>`;
 
@@ -48,7 +47,7 @@ const FALLBACK_COLUMNS: FooterColumn[] = [
   {
     title: "Explore",
     links: [
-      { label: "Wellness Treks", href: "/trips/wellness-treks", featured: true },
+      { label: "Wellness Treks", href: "/trips/wellness-treks" },
       { label: "Yoga Retreats", href: "/trips/yoga-retreats" },
       { label: "Day Hikes", href: "/trips/day-hikes" },
       { label: "Weekend Retreats", href: "/trips/weekend-retreats" },
@@ -88,11 +87,10 @@ const LEGAL_LINKS = [
   { label: "Terms & Conditions", href: "/terms-and-conditions" },
 ];
 
-/* ---------- Social icons: fixed order, skipped when URL is empty ---------- */
-
-const SOCIAL_ICONS: { key: SocialPlatform; icon: ReactNode }[] = [
+const SOCIAL_ICONS: { key: SocialPlatform; label: string; icon: ReactNode }[] = [
   {
     key: "facebook",
+    label: "Facebook",
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
@@ -101,6 +99,7 @@ const SOCIAL_ICONS: { key: SocialPlatform; icon: ReactNode }[] = [
   },
   {
     key: "instagram",
+    label: "Instagram",
     icon: (
       <svg
         width="22"
@@ -121,6 +120,7 @@ const SOCIAL_ICONS: { key: SocialPlatform; icon: ReactNode }[] = [
   },
   {
     key: "youtube",
+    label: "YouTube",
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M21.6 7.2a2.5 2.5 0 0 0-1.75-1.77C18.3 5 12 5 12 5s-6.3 0-7.85.43A2.5 2.5 0 0 0 2.4 7.2C2 8.76 2 12 2 12s0 3.24.4 4.8a2.5 2.5 0 0 0 1.75 1.77C5.7 19 12 19 12 19s6.3 0 7.85-.43a2.5 2.5 0 0 0 1.75-1.77C22 15.24 22 12 22 12s0-3.24-.4-4.8zM10 15V9l5.2 3-5.2 3z" />
@@ -129,6 +129,7 @@ const SOCIAL_ICONS: { key: SocialPlatform; icon: ReactNode }[] = [
   },
   {
     key: "x",
+    label: "X (Twitter)",
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -137,24 +138,15 @@ const SOCIAL_ICONS: { key: SocialPlatform; icon: ReactNode }[] = [
   },
 ];
 
-
-/* ---------- Data sources ---------- */
-
 async function getFooterSettings(): Promise<Partial<SiteFooterSettings> | null> {
-  // TODO: fetch from the API, e.g.
-  // const res = await fetch(API_ENDPOINTS.footer, { next: { revalidate: 3600 } });
-  // return res.ok ? (await res.json()).data : null;
   return null;
 }
 
-/** Cached so `new Date()` doesn't block prerendering (Cache Components). */
 async function getCurrentYear() {
   "use cache";
   cacheLife("days");
   return new Date().getFullYear();
 }
-
-/* ---------- Component ---------- */
 
 export async function SiteFooter() {
   const [settings, year] = await Promise.all([
@@ -169,10 +161,7 @@ export async function SiteFooter() {
   const description = settings?.description ?? FALLBACK_DESCRIPTION;
   const newsletterTitle = settings?.newsletter_title ?? FALLBACK_NEWSLETTER_TITLE;
   const socialLinks = settings?.social_links ?? FALLBACK_SOCIAL_LINKS;
-  const columns =
-    settings?.columns && settings.columns.length > 0
-      ? settings.columns
-      : FALLBACK_COLUMNS;
+  const columns = settings?.columns?.length ? settings.columns : FALLBACK_COLUMNS;
   const copyrightHtml = (
     settings?.copyright_html || FALLBACK_COPYRIGHT_HTML
   ).replaceAll("{{year}}", String(year));
@@ -181,18 +170,17 @@ export async function SiteFooter() {
     <footer id="footer" className="footer__section">
       <FooterBackground video={video || undefined} image={image} />
 
+
       <div className="container footer__container">
         <Reveal>
           <div className="footer__hero">
-            <div className="footer__hero-text">
-              <span className="footer__eyebrow">{eyebrow}</span>
-              <h2 aria-label={title.join(" ")}>
-                {title.map((line, i) => (
-                  <span key={i}>{line}</span>
-                ))}
-              </h2>
-              <p>{description}</p>
-            </div>
+            <SectionHeading
+              eyebrow={eyebrow}
+              title={title}
+              description={description}
+              className="!mb-0"
+              textClassName="!text-white"
+            />
 
             <div className="footer__actions">
               <Button href="/plan-my-journey">Plan My Journey</Button>
@@ -208,13 +196,13 @@ export async function SiteFooter() {
             <div className="footer__follow">
               <p className="footer__label">Follow us for updates</p>
               <ul className="footer__socials">
-                {SOCIAL_ICONS.map(({ key, icon }) => {
+                {SOCIAL_ICONS.map(({ key, label, icon }) => {
                   const href = socialLinks[key];
                   return href ? (
                     <li key={key}>
                       <a
                         href={href}
-                        aria-label={key}
+                        aria-label={label}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -246,15 +234,8 @@ export async function SiteFooter() {
                 <p className="footer__label">{column.title}</p>
                 <ul>
                   {column.links.map((link) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className={
-                          link.featured
-                            ? "footer__link footer__link--featured"
-                            : "footer__link"
-                        }
-                      >
+                    <li key={`${link.label}-${link.href}`}>
+                      <Link href={link.href} className="footer__link">
                         <svg
                           className="footer__link-arrow"
                           viewBox="0 0 20 20"

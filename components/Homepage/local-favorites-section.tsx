@@ -27,7 +27,7 @@ export function LocalFavoritesSection({
 }: LocalFavoritesSectionProps) {
   return (
     <section id="local-favorites" className="favorites__section">
-      <div className="container">
+      <div className="container pb-0!">
         <Reveal>
           <SectionHeading
             eyebrow={localFavorites.eyebrow}
@@ -40,9 +40,11 @@ export function LocalFavoritesSection({
         </Reveal>
       </div>
 
-      <Reveal className="favorites__carousel-wrap" delay={150}>
-        <LocalFavoritesCarousel items={localFavorites.items} />
-      </Reveal>
+      <div className="container pt-0! md:contents">
+        <Reveal className="favorites__carousel-wrap" delay={150}>
+          <LocalFavoritesCarousel items={localFavorites.items} />
+        </Reveal>
+      </div>
     </section>
   );
 }

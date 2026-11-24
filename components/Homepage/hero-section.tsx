@@ -2,12 +2,24 @@ import Image from "next/image";
 import { SearchForm } from "@/components/ui/search-form";
 import { Reveal } from "@/components/ui/reveal";
 import type { HomepageHero } from "@/lib/api/homepage";
+import { LettersSlideUp } from "@/components/ui/letters-slide-up";
+
 
 import BannerVideo from "@/modules/shared/homepage/banner-video";
 
 const FALLBACK_IMAGE = "/images/banner.jpg";
 const FALLBACK_VIDEO = "/images/hero-bg.mp4";
 const FULL_STARS = 4;
+
+/** Phrases the search bar rotates through (after the API placeholder). */
+const SEARCH_PLACEHOLDERS = [
+  "Find your Wellness Trip",
+  "Find a Yoga Retreat in Pokhara",
+  "Find Himalayan Trekking Adventures",
+  "Find Quiet Stays near Bandipur",
+  "Find your Annapurna Circuit",
+  "Find Meditation & Mindfulness Escapes",
+];
 
 const FALLBACK_HERO: HomepageHero = {
   section_type: "hero",
@@ -44,14 +56,17 @@ export function BannerSection({ hero = FALLBACK_HERO }: BannerSectionProps) {
         <div className="container banner__container">
           <div className="banner__main">
             <div className="banner__inner">
-              <Reveal as="h1">
-                <span>{hero.heading}</span>
-                <span>{hero.sub_heading}</span>
-              </Reveal>
+              <LettersSlideUp as="h1">
+              <span>{hero.heading}</span>
+              <span>{hero.sub_heading}</span>
+            </LettersSlideUp>
 
               <Reveal delay={150}>
                 <div className="banner__search">
-                  <SearchForm placeholder={hero.search_placeholder} />
+                  <SearchForm
+                    placeholder={hero.search_placeholder}
+                    placeholders={[hero.search_placeholder, ...SEARCH_PLACEHOLDERS]}
+                  />
                 </div>
               </Reveal>
             </div>

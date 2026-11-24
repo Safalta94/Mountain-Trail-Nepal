@@ -45,7 +45,7 @@ export function Reveal({
             fill: "backwards",
           }
         );
-        io.disconnect(); // play once
+        io.disconnect(); 
       },
       { rootMargin: "0px 0px -10% 0px" }
     );

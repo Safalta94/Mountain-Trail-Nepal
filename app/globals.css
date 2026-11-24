@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+/* Fonts */
+
 @font-face {
   font-family: "Almarena Display";
   src: url("/fonts/AlmarenaDisplayRegular.woff2") format("woff2");
@@ -7,6 +9,8 @@
   font-style: normal;
   font-display: swap;
 }
+
+/* Base */
 
 html,
 body {
@@ -50,20 +54,6 @@ body {
   }
 }
 
-@layer container {
-  .container {
-    @apply w-full max-w-[1359px] mx-auto py-10 md:py-0 px-5;
-  }
-
-  .container-header {
-    @apply w-full max-w-[1395.25px] mx-auto px-5;
-  }
-
-   .container-small {
-    @apply w-full max-w-[1086px] mx-auto px-5 py-10 md:py-20;
-  }
-}
-
 html {
   scroll-behavior: smooth;
 }
@@ -74,12 +64,28 @@ html {
   }
 }
 
-/* Button hover effects*/
+/* Containers */
+
+@layer container {
+  .container {
+    @apply w-full max-w-[1359px] mx-auto py-10 md:py-0 px-5;
+  }
+
+  .container-header {
+    @apply w-full max-w-[1395.25px] mx-auto px-5;
+  }
+
+  .container-small {
+    @apply w-full max-w-[1086px] mx-auto px-5 py-10 md:py-20;
+  }
+}
+
+/* Button hover effects */
 
 .btn-fx {
-  --arrow-leave: 360ms; 
-  --arrow-enter: 600ms; 
-  --arrow-gap: 300ms; 
+  --arrow-leave: 360ms;
+  --arrow-enter: 600ms;
+  --arrow-gap: 300ms;
   --shine-time: 1300ms;
 
   --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
@@ -133,7 +139,6 @@ html {
     opacity var(--arrow-leave) var(--ease-soft);
 }
 
-
 @media (hover: hover) {
   .btn-fx:hover::after {
     transform: translateX(300%) skewX(-20deg);
@@ -167,6 +172,24 @@ html {
     display: none;
   }
 }
+
+/* Letters slide-up animation */
+
+.letters-slide-up {
+  visibility: hidden;
+}
+
+.letters-slide-up .word {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0 0.06em 0.14em;
+  margin: 0 -0.06em -0.14em;
+}
+
+/* .letters-slide-up .char {
+  display: inline-block;
+  will-change: transform;
+} */
 
 /* Banner Section */
 
@@ -272,6 +295,37 @@ html {
   @apply block h-px w-[208px] bg-white/30 md:h-[35px] md:w-px;
 }
 
+/* Rotating search placeholder */
+
+.search-rotator__item {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transform: none;
+  filter: none;
+  transition: none;
+}
+
+.search-rotator__item:first-child {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-rotator__item {
+    animation: none !important;
+    opacity: 0;
+  }
+
+  .search-rotator__item:first-child {
+    opacity: 1;
+  }
+}
+
 /* Features Bar Section */
 
 .features-bar__section {
@@ -279,11 +333,11 @@ html {
 }
 
 .features-bar__list ul {
-  @apply grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10;
+  @apply grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10;
 }
 
 .features-bar__list li {
-  @apply flex items-center gap-3;
+  @apply flex flex-col items-center gap-3 text-center min-[500px]:flex-row min-[500px]:justify-center sm:justify-start sm:text-left;
 }
 
 .features-bar__icon {
@@ -295,7 +349,7 @@ html {
 }
 
 .features-bar__text {
-  @apply flex flex-col gap-4;
+  @apply flex flex-col gap-4 text-center sm:text-left;
 }
 
 .features-bar__text p {
@@ -307,7 +361,7 @@ html {
 }
 
 .features-bar__text p:last-of-type {
-  @apply text-[13px] font-normal leading-5 text-body max-w-[251px];
+  @apply text-[13px] font-normal leading-5 text-body max-w-[251px] mx-auto sm:mx-0;
 }
 
 /* Experiences Section */
@@ -315,10 +369,6 @@ html {
 .experiences__section {
   @apply relative overflow-hidden md:py-20 lg:py-20;
 }
-
-/* .experiences__container {
-  @apply relative z-10;
-} */
 
 .experiences__leaf {
   @apply pointer-events-none absolute z-0 hidden select-none opacity-[0.35] min-[1700px]:block;
@@ -344,8 +394,7 @@ html {
   @apply flex h-full flex-col;
 }
 
-
-/* Photo with soft drift */
+/* Experiences: photo with soft drift */
 
 .experiences__media {
   @apply relative aspect-[437/283] w-full overflow-hidden;
@@ -374,7 +423,7 @@ html {
   @apply absolute left-4 top-4 flex h-7 items-center rounded-full bg-white px-[10px] font-primary text-trim text-sm font-medium text-body lg:left-5;
 }
 
-/* Card body */
+/* Experiences: card body */
 
 .experiences__body {
   @apply flex flex-1 flex-col gap-6 rounded-br-[28px] bg-[#F7F7F8] px-5 py-6 lg:gap-[30px] lg:rounded-br-[40px] lg:py-8;
@@ -392,7 +441,7 @@ html {
   @apply font-primary text-trim text-base font-normal leading-6 text-body;
 }
 
-/* Link: underline draws in, arrow glides right */
+/* Experiences: link hover effect */
 
 .experiences__link {
   @apply self-start;
@@ -452,12 +501,7 @@ html {
   @apply mt-8 flex justify-center md:mt-10 lg:mt-[52px];
 }
 
-
 /* Journeys Section */
-
-/* .journeys__section {
-  @apply pt-0 py-12 md:py-16 lg:py-20;
-} */
 
 .journeys__grid {
   @apply grid w-full grid-cols-1 items-start gap-8 md:grid-cols-2 md:gap-6 lg:grid-cols-4;
@@ -505,6 +549,8 @@ html {
   }
 }
 
+/* Journeys: meta (duration, level) */
+
 .journeys__meta {
   @apply flex items-center gap-2;
 }
@@ -533,6 +579,12 @@ html {
   @apply size-[7px] shrink-0 rounded-full bg-[#949494];
 }
 
+@media (max-width: 767px) {
+  #journeys > .container {
+    padding-top: 0;
+  }
+}
+
 /* Why Travel With Us Section */
 
 .why-travel__section {
@@ -545,7 +597,7 @@ html {
 }
 
 .why-travel__grid {
-  @apply grid w-full grid-cols-1 gap-4 mb-[36px] md:mb-[52px] sm:grid-cols-2 sm:gap-6 lg:grid-cols-3;
+  @apply grid w-full grid-cols-1 gap-4 mb-[32px] md:mb-[52px] sm:grid-cols-2 sm:gap-6 lg:grid-cols-3;
 }
 
 .why-travel__card {
@@ -556,7 +608,7 @@ html {
   @apply bg-[#02458B];
 }
 
-/* Original leaf wrapper styling (unchanged) */
+/* Why Travel: leaf animation */
 
 .why-travel__leaf {
   @apply pointer-events-none absolute bottom-0 left-0 select-none opacity-0 transition-opacity duration-500 ease-out;
@@ -566,21 +618,15 @@ html {
   @apply opacity-10;
 }
 
-/* Leaf bloom
-   Not hovered yet  -> your original 3-leaf shape.
-   Hovered          -> leaf fades in showing ONLY the 1st leaf, then the
-                       2nd and 3rd leaf unfold from behind it (2s ease-in-out,
-                       staggered like the footer lotus). */
-
 .why-travel__leaf-svg {
   display: block;
-  width: 150px; 
+  width: 150px;
   max-width: none;
   height: auto;
 }
 
 .leaf__petal {
-  transform-origin: 0 0; 
+  transform-origin: 0 0;
 }
 
 .leaf--play .leaf__petal {
@@ -607,6 +653,7 @@ html {
   }
 }
 
+/* Why Travel: icon and text */
 
 .why-travel__icon {
   @apply relative z-10 flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#ECECEE] transition-colors duration-500 ease-out;
@@ -655,8 +702,7 @@ html {
 }
 
 .favorites__embla {
-@apply overflow-hidden cursor-grab select-none active:cursor-grabbing;
-  margin-left: max(20px, calc((100% - 1352px) / 2));
+   @apply overflow-hidden cursor-grab select-none active:cursor-grabbing;
 }
 
 .favorites__track {
@@ -689,6 +735,20 @@ html {
 
 .favorites__next {
   @apply absolute right-5 top-1/2 z-10 flex size-[41px] -translate-y-1/2 items-center justify-center rounded-full border border-white/45 bg-white/20 text-white backdrop-blur-sm transition-colors duration-300 hover:bg-white/30 lg:right-24;
+}
+
+.favorites__section > .container:first-child {
+  padding-bottom: 0;
+}
+
+.favorites__section > .container:last-child {
+  padding-top: 0;
+}
+
+@media (min-width: 1870px) {
+  .favorites__embla {
+    margin-left: max(20px, calc((100% - 1352px) / 2));
+  }
 }
 
 /* Testimonials Section */
@@ -758,6 +818,8 @@ html {
   box-shadow: 0 1px 0 rgb(255 255 255 / 0.6);
 }
 
+/* Testimonials: author */
+
 .testimonials__author {
   @apply flex items-center gap-3;
 }
@@ -785,6 +847,8 @@ html {
 .testimonials__author-text p:last-child {
   @apply text-sm font-normal leading-[22px] text-body;
 }
+
+/* Testimonials: navigation */
 
 .testimonials__nav {
   @apply mt-8 flex justify-center gap-3 md:mt-[52px];
@@ -830,6 +894,8 @@ html {
   @apply flex flex-col gap-3 lg:gap-5;
 }
 
+/* Blog: meta (category, date) */
+
 .blog__meta {
   @apply flex items-center gap-3;
 }
@@ -858,20 +924,11 @@ html {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .blog__media img,
-  .blog__content h3,
-  .blog__link span::after,
-  .blog__link svg {
-    transition: none;
-  }
-}
-
 .blog__excerpt {
   @apply font-primary text-trim text-base font-normal leading-6 text-body;
 }
 
-/* Read more: underline draws in, arrow glides right */
+/* Blog: link hover effect */
 
 .blog__link {
   @apply inline-flex items-center gap-2 self-start font-primary text-trim text-sm font-medium uppercase leading-[26px] text-primary;
@@ -918,7 +975,7 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   .blog__media img,
-  .blog__text h3,
+  .blog__content h3,
   .blog__link span::after,
   .blog__link svg {
     transition: none;
@@ -928,6 +985,14 @@ html {
 .blog__cta {
   @apply mt-8 flex justify-center md:mt-10 lg:mt-[52px];
 }
+
+/* @media (min-width: 768px) and (max-width: 1023px) {
+  .blog__grid > *:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 1.5rem) / 2);
+  }
+} */
 
 /* Site Footer */
 
@@ -955,47 +1020,31 @@ html {
 }
 
 .footer__container {
-  @apply flex flex-col items-center pt-16 pb-10 md:pt-[100px] md:pb-16;
+  @apply flex flex-col items-center pt-14 pb-8 sm:pt-16 sm:pb-10 md:pt-[100px] md:pb-16;
 }
 
 .footer__container > div {
   @apply w-full max-w-[922px];
 }
 
-/* Hero text + buttons */
+/* Footer: hero buttons (stacked full-width on phones, inline from 640px) */
 
 .footer__hero {
-  @apply mx-auto flex flex-col items-center gap-9 text-center md:gap-[52px];
-}
-
-.footer__hero-text {
-  @apply flex max-w-[600px] flex-col items-center;
-}
-
-.footer__eyebrow {
-  @apply font-primary text-trim mb-4 block text-[10px] font-semibold uppercase leading-5 tracking-[1.5px] md:mb-7 md:text-[11px] md:leading-7 md:tracking-[2px];
-}
-
-.footer__hero-text h2 {
-  @apply font-primary text-trim text-[30px] font-normal leading-[34px] tracking-[-1px] md:text-[44px] md:leading-[47px];
-}
-
-.footer__hero-text h2 span {
-  @apply block;
-}
-
-.footer__hero-text p {
-  @apply font-primary text-trim mt-5 text-sm leading-[22px] md:mt-9 md:text-base md:leading-6;
+  @apply mx-auto flex flex-col items-center gap-8 text-center sm:gap-9 md:gap-[52px];
 }
 
 .footer__actions {
-  @apply flex flex-wrap items-center justify-center gap-3;
+  @apply flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center;
 }
 
-/* Newsletter card */
+.footer__actions > a {
+  @apply w-full justify-center sm:w-auto;
+}
+
+/* Footer: newsletter card */
 
 .footer__newsletter {
-  @apply mt-12 flex flex-col gap-8 rounded-3xl border border-white/20 bg-white/[0.13] p-6 backdrop-blur-md md:mt-[76px] md:flex-row md:gap-[51px] md:p-9;
+  @apply mt-10 flex flex-col gap-8 rounded-2xl border border-white/20 bg-white/[0.13] p-4 backdrop-blur-md sm:mt-12 sm:p-5 md:mt-[76px] md:flex-row md:gap-10 md:rounded-3xl md:p-8 lg:gap-[51px];
 }
 
 .footer__label {
@@ -1003,15 +1052,15 @@ html {
 }
 
 .footer__follow {
-  @apply flex shrink-0 flex-col gap-6 md:w-[216px] md:gap-8;
+  @apply flex shrink-0 flex-col gap-5 md:w-[216px] md:gap-8;
 }
 
 .footer__socials {
-  @apply flex gap-2;
+  @apply flex flex-wrap gap-2;
 }
 
 .footer__socials a {
-  @apply flex size-12 items-center justify-center rounded-xl border border-white/20 bg-white/[0.16] text-white/60 transition-colors duration-300;
+  @apply flex size-11 items-center justify-center rounded-xl border border-white/20 bg-white/[0.16] text-white/60 transition-colors duration-300 sm:size-12;
 }
 
 @media (hover: hover) {
@@ -1025,7 +1074,7 @@ html {
 }
 
 .footer__subscribe {
-  @apply flex min-w-0 flex-1 flex-col gap-6 md:gap-8;
+  @apply flex min-w-0 flex-1 flex-col gap-5 md:gap-8;
 }
 
 .footer__subscribe h3 {
@@ -1052,14 +1101,14 @@ html {
   @apply underline underline-offset-2 transition-colors duration-300 hover:text-white;
 }
 
-/* Link columns */
+/* Footer: link columns (2 cols on phones, 4 from 768px) */
 
 .footer__nav {
-  @apply mt-12 grid grid-cols-2 md:mt-[71px] md:grid-cols-[repeat(4,auto)] md:justify-between;
+  @apply mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:mt-[71px] md:grid-cols-[repeat(4,auto)] md:justify-between md:gap-y-0;
 }
 
 .footer__col {
-  @apply flex flex-col gap-6;
+  @apply flex flex-col gap-5 md:gap-6;
 }
 
 .footer__col ul {
@@ -1067,18 +1116,10 @@ html {
 }
 
 .footer__link {
-  @apply relative inline-flex items-center font-primary text-trim text-base leading-6 text-white/60 transition-colors duration-300;
-  /* clips the arrow on the left only (it waits outside the link), so
-     descenders (g, y, p) and the shifted text aren't cut off */
+  @apply relative inline-flex items-center font-primary text-trim text-[15px] leading-6 text-white/60 transition-colors duration-300 md:text-base;
   clip-path: inset(-6px -40px -6px 0);
 }
 
-.footer__link--featured {
-  @apply text-white;
-}
-
-/* Only transforms are animated, so the link's layout box never changes
-   size and nothing around it (columns, rows below) can move. */
 .footer__link-arrow {
   @apply absolute left-0 top-1/2 size-4 -mt-2;
   transform: translateX(-22px);
@@ -1122,17 +1163,10 @@ html {
   transform: translateX(22px);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .footer__link-arrow,
-  .footer__link span {
-    transition: none;
-  }
-}
-
-/* Bottom bar */
+/* Footer: bottom bar */
 
 .footer__bottom {
-  @apply mt-12 flex flex-col gap-6 border-t border-dashed border-white/20 pt-12 md:flex-row md:items-end md:justify-between md:pt-13;
+  @apply mt-10 flex flex-col gap-5 border-t border-dashed border-white/20 pt-8 sm:pt-10 md:mt-12 md:flex-row md:items-end md:justify-between md:gap-6 md:pt-13;
 }
 
 .footer__copyright {
@@ -1140,11 +1174,11 @@ html {
 }
 
 .footer__copyright p {
-  @apply font-primary text-trim text-sm leading-[22px] text-white/60 pb-[6px];
+  @apply font-primary text-trim text-sm leading-[22px] text-white/60 pb-[8px];
 }
 
 .footer__legal {
-  @apply flex flex-wrap items-center gap-5;
+  @apply flex flex-wrap items-center gap-x-5 gap-y-2;
 }
 
 .footer__legal a {
@@ -1155,7 +1189,14 @@ html {
   .footer__socials a,
   .footer__form input,
   .footer__link,
-  .footer__legal a {
+  .footer__legal a,
+  .footer__link-arrow,
+  .footer__link span {
     transition: none;
   }
+}
+
+.footer__overlay {
+  @apply pointer-events-none absolute inset-0;
+  background: linear-gradient(#00000026 0%, #00000075 45%, #031221 100%);
 }
