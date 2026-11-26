@@ -7,6 +7,7 @@ import "./globals.css";
 const geist = Geist({
   variable: "--font-geist",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 

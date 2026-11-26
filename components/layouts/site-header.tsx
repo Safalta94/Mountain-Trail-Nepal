@@ -3,6 +3,7 @@ import Link from "next/link";
 import ChatLinks from "@/modules/shared/site-header/chat-links";
 import HeaderDesktop from "@/modules/shared/site-header/header-desktop";
 import HeaderMobile from "@/modules/shared/site-header/header-mobile";
+import { StickyHeaderShell } from "@/modules/shared/site-header/sticky-header-shell";
 import type { NavItem } from "@/lib/types/navigation";
 
 const FALLBACK_NAVIGATION: NavItem[] = [
@@ -37,7 +38,7 @@ export function SiteHeader({
           width={115}
           height={79}
           priority
-          className="h-auto w-20 md:w-24 lg:w-[115px]"
+          className="h-auto w-20 transition-[filter] duration-300 md:w-24 lg:w-[115px] group-has-[[data-nav]:hover]/header:brightness-0 group-has-[[data-nav]:hover]/header:invert"
         />
       )}
     </Link>
@@ -46,9 +47,9 @@ export function SiteHeader({
   const chat = <ChatLinks whatsappHref={whatsappHref} viberHref={viberHref} />;
 
   return (
-    <header className="relative z-50 w-full bg-white">
+    <StickyHeaderShell>
       <HeaderDesktop items={items} logo={logoLink} chat={chat} />
       <HeaderMobile items={items} logo={logoLink} chat={chat} />
-    </header>
+    </StickyHeaderShell>
   );
 }

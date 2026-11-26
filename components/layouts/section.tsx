@@ -3,7 +3,6 @@ import { LettersSlideUp } from "@/components/ui/letters-slide-up";
 import { Reveal } from "@/components/ui/reveal";
 import { Fragment } from "react";
 
-
 type SectionProps = {
   id?: string;
   className?: string;
@@ -29,6 +28,8 @@ type SectionHeadingProps = {
   title: string | string[];
   description?: string;
   align?: "center" | "left";
+  /** Which heading tag to render. Use "h1" once per page. */
+  as?: "h1" | "h2";
   className?: string;
   textClassName?: string;
   eyebrowClassName?: string;
@@ -37,11 +38,17 @@ type SectionHeadingProps = {
   inlineTitle?: boolean;
 };
 
+const headingSizes = {
+  h1: "text-[34px] leading-[38px] tracking-[-0.5px] md:text-[56px] md:leading-[62px] md:tracking-[-1px]",
+  h2: "text-[30px] leading-[34px] tracking-[-0.5px] md:text-[44px] md:leading-[47px] md:tracking-[-1px]",
+} as const;
+
 export function SectionHeading({
   eyebrow,
   title,
   description,
   align = "center",
+  as = "h2",
   className,
   textClassName,
   eyebrowClassName,
@@ -54,7 +61,7 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "mb-9 max-w-[600px] md:mb-[52px]",
+        "mb-9 max-w-[600px] md:mb-[45px]",
         align === "center" ? "mx-auto text-center" : "text-left",
         className,
       )}
@@ -63,7 +70,7 @@ export function SectionHeading({
         <Reveal>
           <span
             className={cn(
-              "text-trim mb-5 block font-primary text-[10px] font-semibold uppercase leading-5 tracking-[1.5px] text-body md:mb-7 md:text-[11px] md:leading-7 md:tracking-[2px]",
+              "text-trim mb-3 block font-primary text-[10px] font-semibold uppercase leading-5 tracking-[1.5px] text-body md:mb-5 md:text-[11px] md:leading-7 md:tracking-[2px]",
               textClassName,
               eyebrowClassName,
             )}
@@ -74,9 +81,10 @@ export function SectionHeading({
       ) : null}
 
       <LettersSlideUp
-        as="h2"
+        as={as}
         className={cn(
-          "text-trim font-secondary text-[30px] font-normal leading-[34px] tracking-[-0.5px] text-heading md:text-[44px] md:leading-[47px] md:tracking-[-1px] [&_*]:leading-[inherit]",
+          "font-secondary font-normal text-heading [&_*]:leading-[inherit]",
+          headingSizes[as],
           !inlineTitle && "[&>span]:!block",
           textClassName,
           titleClassName,
@@ -94,7 +102,7 @@ export function SectionHeading({
         <Reveal delay={250}>
           <p
             className={cn(
-              "text-trim mt-5 font-primary text-sm leading-[22px] tracking-normal text-body md:mt-9 md:text-base md:leading-6",
+              "mt-3 font-primary text-sm leading-[22px] tracking-normal text-body md:mt-5 md:text-base md:leading-6",
               textClassName,
               descriptionClassName,
             )}

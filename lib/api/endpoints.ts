@@ -1,7 +1,12 @@
 import { API_BASE_URL } from "@/lib/config";
 
+const apiBaseUrl = API_BASE_URL;
+
 export const API_ENDPOINTS = {
-  header: `${API_BASE_URL}/header`,
-  footer: `${API_BASE_URL}/footer`,
-  homepage: `${API_BASE_URL}/homepage`,
-};
+  header: `${apiBaseUrl}/header`,
+  footer: `${apiBaseUrl}/footer`,
+  homepage: `${apiBaseUrl}/homepage`,
+  itinerary: `${apiBaseUrl}/itinerary`,
+  itinerarySlug: ({ slug }: { slug: string }) =>
+    `${apiBaseUrl}/itinerary/${encodeURIComponent(slug)}`,
+} as const;

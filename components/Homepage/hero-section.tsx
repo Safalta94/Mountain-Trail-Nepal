@@ -13,19 +13,19 @@ const FULL_STARS = 4;
 
 /** Phrases the search bar rotates through (after the API placeholder). */
 const SEARCH_PLACEHOLDERS = [
-  "Find your Wellness Trip",
-  "Find a Yoga Retreat in Pokhara",
-  "Find Himalayan Trekking Adventures",
-  "Find Quiet Stays near Bandipur",
-  "Find your Annapurna Circuit",
-  "Find Meditation & Mindfulness Escapes",
+  "your Wellness Trip",
+  " a Yoga Retreat in Pokhara",
+  " Himalayan Trekking Adventures",
+  " Quiet Stays near Bandipur",
+  " your Annapurna Circuit",
+  " Meditation & Mindfulness Escapes",
 ];
 
 const FALLBACK_HERO: HomepageHero = {
   section_type: "hero",
   heading: "Discover Nepal.",
   sub_heading: "Reconnect with yourself.",
-  search_placeholder: "Find retreats, treks and quiet places to stay",
+  search_placeholder: "retreats, treks and quiet places to stay",
   banner_image: FALLBACK_IMAGE,
   banner_video: FALLBACK_VIDEO,
   rating: {

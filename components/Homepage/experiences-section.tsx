@@ -19,7 +19,7 @@ const FALLBACK_EXPERIENCES: HomepageExperiences = {
       image: "/images/experiences/day-hikes.jpg",
       trips_count: 10,
       cta_label: "Explore Day Hikes",
-      href: "/experiences/day-hikes",
+      href: "/day-hikes-nature-walks",
     },
     {
       title: "Nature & Cultural Experiences",
@@ -28,7 +28,7 @@ const FALLBACK_EXPERIENCES: HomepageExperiences = {
       image: "/images/experiences/cultural.jpg",
       trips_count: 8,
       cta_label: "Discover Local Experiences",
-      href: "/experiences/cultural",
+      href: "/nature-cultural-experiences",
     },
     {
       title: "Wellness Treks & Journeys",
@@ -55,7 +55,7 @@ const FALLBACK_EXPERIENCES: HomepageExperiences = {
       image: "/images/experiences/yoga.jpg",
       trips_count: 8,
       cta_label: "Discover Mindful Journeys",
-      href: "/experiences/yoga-meditation",
+      href: "/yoga-meditation-spirituality",
     },
     {
       title: "Ayurveda & Sound Healing",
@@ -133,7 +133,7 @@ export function ExperiencesSection({
   {experiences.items.map((item, i) => (
     <Reveal
       as="article"
-      key={item.href}
+      key={item.title}
       className="experiences__card"
       delay={(i % 3) * 150}
     >

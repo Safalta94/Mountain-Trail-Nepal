@@ -19,7 +19,7 @@ export default function FooterBackground({ video, image }: FooterBackgroundProps
           preload="metadata"
         />
       ) : (
-        <Image src={image} alt="" fill sizes="100vw" />
+        <Image src={image} alt="Himalayan mountain landscape" fill sizes="100vw" />
       )}
       <div className="footer__overlay" />
     </div>
