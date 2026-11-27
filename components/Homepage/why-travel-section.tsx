@@ -109,7 +109,7 @@ export function WhyTravelSection({
                     </div>
 
                     <div className="why-travel__icon">
-                      <Image src={item.icon} alt="" width={24} height={24} />
+                      <Image src={item.icon} alt={item.title} width={24} height={24} />
                     </div>
 
                     <div className="why-travel__text">

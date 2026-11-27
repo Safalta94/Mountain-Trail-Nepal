@@ -36,7 +36,7 @@ function isLinkButton(props: ButtonProps): props is LinkButtonProps {
 }
 
 function getButtonClassName(variant: ButtonVariant, className: string) {
-  return `btn-fx group/button relative isolate overflow-hidden inline-flex p-[18px] shrink-0 select-none items-center justify-center
+  return `btn-fx group/button relative isolate overflow-hidden inline-flex p-[16px] shrink-0 select-none items-center justify-center
     cursor-pointer rounded-[55px] px-5
     font-primary text-base font-medium leading-4 tracking-[-0.32px] antialiased whitespace-nowrap
     outline-none focus-visible:outline-2 focus-visible:outline-offset-2

@@ -67,8 +67,9 @@ html {
 /* Containers */
 
 @layer container {
+
   .container {
-    @apply w-full max-w-[1359px] mx-auto py-10 md:py-0 px-5;
+    @apply w-full max-w-[1399px] mx-auto py-10 md:py-0 px-5;
   }
 
   .container-header {
@@ -78,6 +79,14 @@ html {
   .container-small {
     @apply w-full max-w-[1086px] mx-auto px-5 py-10 md:py-20;
   }
+
+  .container-large {
+    @apply w-full max-w-[1426px] mx-auto py-10 md:py-0 px-5;
+  }
+
+  .container-med {
+  @apply mx-auto w-full max-w-[1169px] mx-auto py-10 md:py-0 px-5;
+}
 }
 
 /* Button hover effects */
@@ -181,15 +190,14 @@ html {
 
 .letters-slide-up .word {
   display: inline-block;
-  overflow: hidden;
-  padding: 0 0.06em 0.14em;
-  margin: 0 -0.06em -0.14em;
+  vertical-align: top;
+  /* clip only the sides/bottom you need; negative values give breathing room */
+  clip-path: inset(-0.1em -0.1em -0.15em -0.1em);
 }
 
-/* .letters-slide-up .char {
+.letters-slide-up .char {
   display: inline-block;
-  will-change: transform;
-} */
+}
 
 /* Banner Section */
 
@@ -226,7 +234,7 @@ html {
 }
 
 .banner__content h1 {
-  @apply font-secondary text-trim text-white text-[36px] leading-10 tracking-[-0.5px] sm:text-[44px] sm:leading-[50px] md:text-[52px] md:leading-[58px] lg:text-[60px] lg:leading-[64px] lg:tracking-[-1px];
+  @apply font-secondary text-trim text-white text-[36px] leading-10 tracking-[-0.5px] sm:text-[44px] sm:leading-[50px] md:text-[52px] md:leading-[58px] lg:text-[60px] lg:tracking-[-1px];
 }
 
 .banner__content h1 span {
@@ -329,7 +337,7 @@ html {
 /* Features Bar Section */
 
 .features-bar__section {
-  @apply w-full bg-[#F7F7F8] lg:py-20;
+  @apply bg-[#F7F7F8] lg:py-20;
 }
 
 .features-bar__list ul {
@@ -357,11 +365,11 @@ html {
 }
 
 .features-bar__text p:first-of-type {
-  @apply text-[13px] font-medium uppercase text-heading;
+  @apply text-[14px] font-medium uppercase text-heading;
 }
 
 .features-bar__text p:last-of-type {
-  @apply text-[13px] font-normal leading-5 text-body max-w-[251px] mx-auto sm:mx-0;
+  @apply text-[14px] font-normal leading-5 text-body max-w-[251px] mx-auto sm:mx-0;
 }
 
 /* Experiences Section */
@@ -379,11 +387,11 @@ html {
 }
 
 .experiences__leaf--left {
-  @apply -left-[312px] -top-[55px] w-[239px] h-[253px];
+  @apply -left-[47px] top-[0px] w-[239px] h-[253px];
 }
 
 .experiences__leaf--right {
-  @apply -right-[320px] -top-[55px] w-[183px] h-[183px];
+  @apply -right-[38px] top-[13px] w-[183px] h-[183px];
 }
 
 .experiences__grid {
@@ -426,7 +434,7 @@ html {
 /* Experiences: card body */
 
 .experiences__body {
-  @apply flex flex-1 flex-col gap-6 rounded-br-[28px] bg-[#F7F7F8] px-5 py-6 lg:gap-[30px] lg:rounded-br-[40px] lg:py-8;
+  @apply flex flex-1 flex-col gap-6 rounded-br-[28px] bg-[#F7F7F8] px-5 lg:rounded-br-[40px] lg:py-8;
 }
 
 .experiences__text {
@@ -552,7 +560,7 @@ html {
 /* Journeys: meta (duration, level) */
 
 .journeys__meta {
-  @apply flex items-center gap-2;
+  @apply flex items-center gap-3;
 }
 
 .journeys__meta-item {
@@ -994,6 +1002,249 @@ html {
   }
 } */
 
+/* Trip Facts Section */
+
+.trip-facts__section {
+  @apply py-6;
+}
+
+.trip-facts__card {
+  @apply relative w-full rounded-lg border border-black/20 bg-[#F7F7F8] p-5 shadow-[0_1px_2px_rgb(0_0_0/0.05)];
+}
+
+.trip-facts__tag {
+  @apply absolute -left-1 -top-2.5 flex h-5 items-center rounded-r-md rounded-tl-md bg-[#02458B] px-3 font-primary text-trim text-[10px] font-medium uppercase leading-none tracking-[0.5px] text-white;
+}
+
+.trip-facts__tag::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 4px;
+  height: 4px;
+  background: #012a54;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.trip-facts__list {
+  @apply grid grid-cols-1 gap-3 min-[500px]:grid-cols-2 min-[500px]:gap-x-5 lg:grid-cols-3;
+}
+
+.trip-facts__item {
+  @apply flex items-center gap-3 rounded-xl p-2.5;
+}
+
+.trip-facts__icon {
+  @apply flex size-[42px] shrink-0 items-center justify-center rounded-[10.74px] bg-[#ECECEE];
+}
+
+.trip-facts__icon img {
+  @apply size-[21px];
+}
+
+.trip-facts__text {
+  @apply flex min-w-0 flex-col gap-3;
+}
+
+.trip-facts__text dt {
+  @apply font-primary text-trim text-[11px] font-medium uppercase leading-4 tracking-[0.3px] text-body;
+}
+
+.trip-facts__text dd {
+  @apply font-primary text-trim text-base font-normal leading-6 text-heading;
+}
+
+/* Booking Card Section */
+
+.booking__wrap {
+  @apply flex w-full flex-col gap-5 lg:sticky lg:top-24;
+}
+
+.booking__card {
+  @apply flex w-full flex-col gap-[30px] rounded-lg border border-black/20 bg-[#F7F7F8] px-5 py-6 shadow-[0_1px_2px_rgb(0_0_0/0.05)];
+}
+
+.booking__main {
+  @apply flex flex-col gap-[30px];
+}
+
+/* Booking: shared text styles */
+
+.booking__eyebrow {
+  @apply font-primary text-trim text-xs font-semibold uppercase leading-[26px] text-body;
+}
+
+.booking__note {
+  @apply font-primary text-trim text-xs font-normal leading-4 text-body;
+}
+
+/* Booking: price */
+
+.booking__price {
+  @apply flex flex-col gap-3;
+}
+
+.booking__amount {
+  @apply flex items-end gap-1.5;
+}
+
+.booking__amount-value {
+  @apply font-secondary text-trim text-[44px] leading-[47px] tracking-[-1px] text-[#02458B];
+}
+
+/* Booking: travelers + total */
+
+.booking__contents {
+  @apply flex flex-col gap-3;
+}
+
+.booking__field {
+  @apply flex flex-col gap-3;
+}
+
+.booking__label {
+  @apply font-primary text-trim text-base font-normal leading-[26px] text-heading;
+}
+
+.booking__select {
+  @apply relative;
+}
+
+.booking__select select {
+  @apply w-full cursor-pointer appearance-none rounded-full border border-black/20 bg-transparent py-[18px] pl-[14px] pr-11 font-primary text-base font-normal leading-[11px] text-heading/60 outline-none transition-colors duration-300 focus-visible:border-[#02458B];
+}
+
+.booking__select svg {
+  @apply pointer-events-none absolute right-[14px] top-1/2 -translate-y-1/2 text-body;
+}
+
+.booking__total {
+  @apply flex items-center justify-between gap-6 rounded-lg border border-dashed border-black/20 bg-[#E2F0FF] p-[14px];
+}
+
+.booking__total-text {
+  @apply flex min-w-0 flex-1 flex-col gap-3;
+}
+
+.booking__total-price {
+  @apply flex shrink-0 flex-col items-start gap-2;
+}
+
+.booking__total-value {
+  @apply font-secondary text-trim text-[32px] leading-8 tracking-[-0.5px] text-[#02458B];
+}
+
+/* Booking: CTAs */
+
+.booking__actions {
+  @apply flex flex-col gap-2;
+}
+
+.booking__btn {
+  @apply relative flex w-full items-center justify-center gap-3 overflow-hidden rounded-full px-5 py-[18px] font-primary text-base font-normal leading-[11px] text-white;
+}
+
+.booking__btn span {
+  @apply text-trim;
+}
+
+.booking__btn img {
+  @apply size-6 shrink-0;
+}
+
+.booking__btn--primary {
+  @apply bg-[#EE7209];
+}
+
+.booking__btn--secondary {
+  @apply bg-[#02458B];
+}
+
+.booking__btn:focus-visible {
+  @apply outline-2 outline-offset-2 outline-[#02458B];
+}
+
+/* Booking: divider + why travel */
+
+.booking__divider {
+  @apply m-0 h-px w-full border-0 bg-black/10;
+}
+
+.booking__why {
+  @apply flex flex-col gap-4;
+}
+
+.booking__why h3 {
+  @apply font-primary text-trim text-xl font-normal leading-6 tracking-[-0.32px] text-heading;
+}
+
+.booking__why ul {
+  @apply flex flex-col gap-3;
+}
+
+.booking__why li {
+  @apply flex items-center gap-2;
+}
+
+.booking__why li img {
+  @apply size-[18px] shrink-0;
+}
+
+.booking__why li span {
+  @apply font-primary text-trim text-base font-normal leading-6 text-body;
+}
+
+/* Booking: custom dates card */
+
+.booking__custom {
+  @apply flex flex-col gap-5 rounded-lg border border-black/20 bg-[#E2F0FF] p-5;
+}
+
+.booking__custom-text {
+  @apply flex flex-col gap-3;
+}
+
+.booking__custom-text h3 {
+  @apply font-primary text-trim text-xl font-normal leading-6 tracking-[-0.32px] text-heading;
+}
+
+.booking__custom-text a {
+  @apply self-start font-primary text-trim text-base font-normal leading-6 text-[#02458B] underline underline-offset-2 transition-opacity duration-300 hover:opacity-80;
+}
+
+.booking__guide {
+  @apply flex items-center gap-3;
+}
+
+.booking__guide-avatar {
+  @apply relative size-11 shrink-0 overflow-hidden rounded-full;
+}
+
+.booking__guide-avatar img {
+  @apply object-cover;
+}
+
+.booking__guide-text {
+  @apply flex flex-col gap-3;
+}
+
+.booking__guide-text p:first-child {
+  @apply font-primary text-trim text-base font-normal leading-6 text-heading;
+}
+
+.booking__guide-text p:last-child {
+  @apply font-primary text-trim text-sm font-normal leading-[22px] text-body;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booking__select select,
+  .booking__custom-text a {
+    transition: none;
+  }
+}
+
+
 /* Site Footer */
 
 .footer__section {
@@ -1020,7 +1271,7 @@ html {
 }
 
 .footer__container {
-  @apply flex flex-col items-center pt-14 pb-8 sm:pt-16 sm:pb-10 md:pt-[100px] md:pb-16;
+  @apply flex flex-col items-center mx-auto px-5 py-10 md:py-20;
 }
 
 .footer__container > div {
@@ -1030,11 +1281,11 @@ html {
 /* Footer: hero buttons (stacked full-width on phones, inline from 640px) */
 
 .footer__hero {
-  @apply mx-auto flex flex-col items-center gap-8 text-center sm:gap-9 md:gap-[52px];
+  @apply mx-auto flex flex-col items-center gap-8 text-center sm:gap-9 md:gap-[45px];
 }
 
 .footer__actions {
-  @apply flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center;
+  @apply flex flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center;
 }
 
 .footer__actions > a {
@@ -1044,7 +1295,7 @@ html {
 /* Footer: newsletter card */
 
 .footer__newsletter {
-  @apply mt-10 flex flex-col gap-8 rounded-2xl border border-white/20 bg-white/[0.13] p-4 backdrop-blur-md sm:mt-12 sm:p-5 md:mt-[76px] md:flex-row md:gap-10 md:rounded-3xl md:p-8 lg:gap-[51px];
+  @apply mt-10 flex flex-col gap-5 rounded-2xl border border-white/20 bg-white/[0.13] p-4 backdrop-blur-md sm:mt-12 sm:gap-8 sm:p-5 md:mt-[76px] md:flex-row md:gap-10 md:rounded-[18px] md:p-8 lg:gap-[51px];
 }
 
 .footer__label {
@@ -1052,7 +1303,7 @@ html {
 }
 
 .footer__follow {
-  @apply flex shrink-0 flex-col gap-5 md:w-[216px] md:gap-8;
+  @apply flex shrink-0 flex-col gap-3 md:w-[216px] md:gap-8;
 }
 
 .footer__socials {
@@ -1060,7 +1311,11 @@ html {
 }
 
 .footer__socials a {
-  @apply flex size-11 items-center justify-center rounded-xl border border-white/20 bg-white/[0.16] text-white/60 transition-colors duration-300 sm:size-12;
+  @apply flex size-10 items-center justify-center rounded-lg border border-white/20 bg-white/[0.16] text-white/60 transition-colors duration-300 sm:size-12 sm:rounded-xl;
+}
+
+.footer__socials svg {
+  @apply size-[18px] sm:size-[22px];
 }
 
 @media (hover: hover) {
@@ -1074,27 +1329,31 @@ html {
 }
 
 .footer__subscribe {
-  @apply flex min-w-0 flex-1 flex-col gap-5 md:gap-8;
+  @apply flex min-w-0 flex-1 flex-col gap-3 md:gap-8;
 }
 
 .footer__subscribe h3 {
-  @apply font-primary text-trim text-lg font-normal leading-6 tracking-[-0.32px] md:text-xl;
+  @apply font-primary text-trim text-base font-normal leading-6 tracking-[-0.32px] md:text-xl;
 }
 
 .footer__subscribe-form {
-  @apply flex flex-col gap-4;
+  @apply flex flex-col gap-3 md:gap-4;
 }
 
 .footer__form {
-  @apply flex flex-col gap-3 sm:flex-row sm:items-center;
+  @apply flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-[13px];
 }
 
 .footer__form input {
-  @apply h-[53px] min-w-0 flex-1 rounded-xl border border-white/20 bg-white/[0.16] px-4 font-primary text-base text-white outline-none transition-colors duration-300 placeholder:text-white/50 focus-visible:border-white/60;
+  @apply h-11 w-full min-w-0 rounded-lg border border-white/20 bg-white/[0.16] px-3.5 font-primary text-base text-white outline-none transition-colors duration-300 placeholder:text-white/50 focus-visible:border-white/60 sm:h-[53px] sm:flex-1 sm:rounded-xl sm:px-4;
+}
+
+.footer__form button {
+  @apply h-11 w-full shrink-0 justify-center py-0 text-[15px] sm:h-[53px] sm:w-auto sm:text-base;
 }
 
 .footer__subscribe-form > p {
-  @apply font-primary text-trim text-xs leading-5 text-white/70;
+  @apply font-primary text-trim text-[11px] leading-4 text-white/70 sm:text-xs sm:leading-5;
 }
 
 .footer__subscribe-form > p a {
@@ -1166,7 +1425,17 @@ html {
 /* Footer: bottom bar */
 
 .footer__bottom {
-  @apply mt-10 flex flex-col gap-5 border-t border-dashed border-white/20 pt-8 sm:pt-10 md:mt-12 md:flex-row md:items-end md:justify-between md:gap-6 md:pt-13;
+  @apply mt-10 flex flex-col gap-5 border-t border-dashed border-white/20 pt-8 sm:pt-10 md:mt-13 md:flex-row md:items-end md:justify-between md:gap-6 md:pt-13 sm:mt-13;
+}
+
+.footer__legal {
+  @apply flex flex-wrap items-center gap-x-5 gap-y-2;
+}
+
+@media (max-width: 767px) {
+  .footer__legal {
+     @apply order-first mb-1;
+  }
 }
 
 .footer__copyright {
@@ -1175,6 +1444,10 @@ html {
 
 .footer__copyright p {
   @apply font-primary text-trim text-sm leading-[22px] text-white/60 pb-[8px];
+}
+
+.footer__copyright a {
+  @apply text-white/60 no-underline transition-colors duration-300 hover:text-white;
 }
 
 .footer__legal {
@@ -1190,6 +1463,7 @@ html {
   .footer__form input,
   .footer__link,
   .footer__legal a,
+  .footer__copyright a,
   .footer__link-arrow,
   .footer__link span {
     transition: none;
