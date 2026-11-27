@@ -4,12 +4,6 @@ import { SectionHeading } from "@/components/layouts/section";
 import { Reveal } from "@/components/ui/reveal";
 import type { ItineraryHero } from "@/lib/api/itinerary";
 
-const ACTIONS = [
-  { name: "download", label: "Download itinerary" },
-  { name: "heart", label: "Save to favorites" },
-  { name: "share", label: "Share this trip" },
-] as const;
-
 const FALLBACK_HERO: ItineraryHero = {
   back: { label: "Back", href: "/experiences" },
   eyebrow: "Yoga, Meditation & Spirituality,",
@@ -32,6 +26,12 @@ const FALLBACK_HERO: ItineraryHero = {
   ],
   download_href: null,
 };
+
+const ACTIONS = [
+  { name: "download", label: "Download itinerary" },
+  { name: "heart", label: "Save to favorites" },
+  { name: "share", label: "Share this trip" },
+] as const;
 
 interface ItineraryHeroSectionProps {
   hero?: ItineraryHero;
@@ -70,7 +70,7 @@ export function ItineraryHeroSection({
               className="max-w-[750px] mb-0!"
             />
 
-            <Reveal delay={250} className="itinerary-hero__actions">
+            <Reveal className="itinerary-hero__actions" delay={250}>
               {ACTIONS.map(({ name, label }) => {
                 const icon = (
                   <Image

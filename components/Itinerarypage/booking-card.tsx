@@ -3,50 +3,18 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Reveal } from "@/components/ui/reveal";
+import type { ItineraryBooking  } from "@/lib/api/itinerary";
 
-export interface TravelerOption {
-  value: number;
-  label: string;
-  total: number;
-}
-
-export interface BookingGuide {
-  name: string;
-  role: string;
-  avatar: string;
-}
-
-export interface BookingCardData {
-  priceLabel: string;
-  price: number;
-  priceUnit: string;
-  travelersLabel: string;
-  travelerOptions: TravelerOption[];
-  totalLabel: string;
-  totalNote: string;
-  currency: string;
-  reserve: { label: string; href: string };
-  inquire: { label: string; href: string };
-  whyTitle: string;
-  whyItems: { label: string; icon: string }[];
-  custom: {
-    title: string;
-    phone: string;
-    phoneHref: string;
-    guide: BookingGuide;
-  };
-}
-
-const FALLBACK_BOOKING: BookingCardData = {
+const FALLBACK_BOOKING: ItineraryBooking  = {
   priceLabel: "Starting from",
   price: 290,
   priceUnit: "USD / Person",
   travelersLabel: "Number of Travelers",
   travelerOptions: [
-    { value: 1, label: "1 pax- USD 1552", total: 290 },
-    { value: 2, label: "2 pax- USD 1552", total: 580 },
-    { value: 3, label: "3 pax- USD 1552", total: 870 },
-    { value: 4, label: "4 pax- USD 1552", total: 1160 },
+    { value: 1, label: "1 pax - USD 290", total: 290 },
+    { value: 2, label: "2 pax - USD 580", total: 580 },
+    { value: 3, label: "3 pax - USD 870", total: 870 },
+    { value: 4, label: "4 pax - USD 1,160", total: 1160 },
   ],
   totalLabel: "Estimated Trip Total",
   totalNote: "Inclusive of ACAP permits & taxes",
@@ -76,7 +44,7 @@ const FALLBACK_BOOKING: BookingCardData = {
 };
 
 interface BookingCardProps {
-  data?: BookingCardData;
+  data?: ItineraryBooking ;
 }
 
 export function BookingCard({ data = FALLBACK_BOOKING }: BookingCardProps) {
@@ -89,7 +57,6 @@ export function BookingCard({ data = FALLBACK_BOOKING }: BookingCardProps) {
     <aside id="booking" className="booking__wrap">
       <Reveal className="booking__card">
         <div className="booking__main">
-          {/* Price */}
           <div className="booking__price">
             <p className="booking__eyebrow">{data.priceLabel}</p>
             <p className="booking__amount">
@@ -99,7 +66,6 @@ export function BookingCard({ data = FALLBACK_BOOKING }: BookingCardProps) {
           </div>
 
           <div className="booking__contents">
-            {/* Travelers select */}
             <div className="booking__field">
               <label htmlFor="booking-travelers" className="booking__label">
                 {data.travelersLabel}
@@ -128,7 +94,6 @@ export function BookingCard({ data = FALLBACK_BOOKING }: BookingCardProps) {
               </div>
             </div>
 
-            {/* Estimated total */}
             <div className="booking__total" aria-live="polite">
               <div className="booking__total-text">
                 <p className="booking__eyebrow">{data.totalLabel}</p>
@@ -143,7 +108,6 @@ export function BookingCard({ data = FALLBACK_BOOKING }: BookingCardProps) {
             </div>
           </div>
 
-          {/* CTAs */}
           <div className="booking__actions">
             <a
               href={data.reserve.href}
@@ -176,7 +140,6 @@ export function BookingCard({ data = FALLBACK_BOOKING }: BookingCardProps) {
 
         <hr className="booking__divider" />
 
-        {/* Why travel with us */}
         <div className="booking__why">
           <h3>{data.whyTitle}</h3>
           <ul>
@@ -196,7 +159,6 @@ export function BookingCard({ data = FALLBACK_BOOKING }: BookingCardProps) {
         </div>
       </Reveal>
 
-      {/* Custom dates */}
       <Reveal className="booking__custom">
         <div className="booking__custom-text">
           <h3>{data.custom.title}</h3>

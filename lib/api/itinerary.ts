@@ -1,43 +1,77 @@
-import type { TripFacts } from "@/components/Itinerarypage/trip-facts-section";
-import type { BookingCardData } from "@/components/Itinerarypage/booking-card";
+import { API_ENDPOINTS } from "./endpoints";
 
-const USE_MOCK_DATA = true;
-
-export type ItineraryLink = {
+export type ItineraryCta = {
   label: string;
   href: string;
 };
 
-export type ItineraryHeroImage = {
-  src: string;
-  alt: string;
-};
-
-export interface ItineraryHero {
-  back: ItineraryLink;
+export type ItineraryHero = {
+  back: ItineraryCta;
   eyebrow: string;
   /** A string wraps naturally; an array forces one line per item */
   title: string | string[];
   description: string;
   /** Up to 3: one large (left) + two tall (right) */
-  images: ItineraryHeroImage[];
+  images: {
+    src: string;
+    alt: string;
+  }[];
   download_href?: string | null;
-}
+};
 
-/** @deprecated use ItineraryHero */
-export type ItineraryHeroData = ItineraryHero;
+export type ItineraryTripFacts = {
+  tag: string;
+  items: {
+    label: string;
+    value: string;
+    icon: string;
+  }[];
+};
+
+export type ItineraryBooking = {
+  priceLabel: string;
+  price: number;
+  priceUnit: string;
+  travelersLabel: string;
+  travelerOptions: {
+    value: number;
+    label: string;
+    total: number;
+  }[];
+  totalLabel: string;
+  totalNote: string;
+  currency: string;
+  reserve: ItineraryCta;
+  inquire: ItineraryCta;
+  whyTitle: string;
+  whyItems: {
+    label: string;
+    icon: string;
+  }[];
+  custom: {
+    title: string;
+    phone: string;
+    phoneHref: string;
+    guide: {
+      name: string;
+      role: string;
+      avatar: string;
+    };
+  };
+};
 
 export type Itinerary = {
   slug: string;
   title: string;
   image: string;
   hero?: ItineraryHero;
-  tripFacts?: TripFacts;
-  booking?: BookingCardData;
-
+  tripFacts?: ItineraryTripFacts;
+  booking?: ItineraryBooking;
 };
 
-const mockItineraries: Itinerary[] = [
+const USE_MOCK_DATA = true;
+
+const MOCK_ITINERARIES: Itinerary[] = [
   {
     slug: "day-hikes-nature-walks",
     title: "Day Hikes & Nature Walks",
@@ -92,12 +126,36 @@ const mockItineraries: Itinerary[] = [
     tripFacts: {
       tag: "Trip Facts",
       items: [
-        { label: "Duration", value: "3D / 2N", icon: "/images/trip-facts/duration.svg" },
-        { label: "Route", value: "Pokhara • Ghandruk", icon: "/images/trip-facts/route.svg" },
-        { label: "Activity", value: "Yoga & Meditation", icon: "/images/trip-facts/activity.svg" },
-        { label: "Accommodations", value: "Gurung Homestay", icon: "/images/trip-facts/accommodations.svg" },
-        { label: "Meals", value: "All Meals (B, L, D)", icon: "/images/trip-facts/meals.svg" },
-        { label: "Difficulty", value: "Easy Grade", icon: "/images/trip-facts/difficulty.svg" },
+        {
+          label: "Duration",
+          value: "3D / 2N",
+          icon: "/images/trip-facts/duration.svg",
+        },
+        {
+          label: "Route",
+          value: "Pokhara • Ghandruk",
+          icon: "/images/trip-facts/route.svg",
+        },
+        {
+          label: "Activity",
+          value: "Yoga & Meditation",
+          icon: "/images/trip-facts/activity.svg",
+        },
+        {
+          label: "Accommodations",
+          value: "Gurung Homestay",
+          icon: "/images/trip-facts/accommodations.svg",
+        },
+        {
+          label: "Meals",
+          value: "All Meals (B, L, D)",
+          icon: "/images/trip-facts/meals.svg",
+        },
+        {
+          label: "Difficulty",
+          value: "Easy Grade",
+          icon: "/images/trip-facts/difficulty.svg",
+        },
       ],
     },
     booking: {
@@ -136,26 +194,54 @@ const mockItineraries: Itinerary[] = [
           avatar: "/images/booking/guide.jpg",
         },
       },
+    },
   },
-},
 ];
 
 export async function getItineraryBySlug(
   slug: string,
 ): Promise<Itinerary | null> {
   if (USE_MOCK_DATA) {
-    return mockItineraries.find((item) => item.slug === slug) ?? null;
+    return MOCK_ITINERARIES.find((item) => item.slug === slug) ?? null;
   }
 
-  // TODO: fetch from the backend once it exists
-  return null;
+  try {
+    const response = await fetch(`${API_ENDPOINTS.itinerary}/${slug}`, {
+      cache: "no-store",
+    });
+
+    if (!response.ok) return null;
+
+    const payload = (await response.json()) as {
+      success: boolean;
+      data: Itinerary;
+    };
+
+    return payload.success ? payload.data : null;
+  } catch {
+    return null;
+  }
 }
 
 export async function getAllItinerarySlugs(): Promise<string[]> {
   if (USE_MOCK_DATA) {
-    return mockItineraries.map((item) => item.slug);
+    return MOCK_ITINERARIES.map((item) => item.slug);
   }
 
-  // TODO: fetch the slug list from the backend once it exists
-  return [];
+  try {
+    const response = await fetch(API_ENDPOINTS.itinerary, {
+      cache: "no-store",
+    });
+
+    if (!response.ok) return [];
+
+    const payload = (await response.json()) as {
+      success: boolean;
+      data: Pick<Itinerary, "slug">[];
+    };
+
+    return payload.success ? payload.data.map((item) => item.slug) : [];
+  } catch {
+    return [];
+  }
 }

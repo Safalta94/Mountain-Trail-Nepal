@@ -1244,6 +1244,72 @@ html {
   }
 }
 
+/* Itinerary Hero Section */
+
+.itinerary-hero__section {
+  @apply pt-6 lg:pt-10;
+}
+
+.itinerary-hero__top {
+  @apply flex flex-col gap-6 lg:gap-8;
+}
+
+/* Back pill: Figma 34px tall, 12px side padding, 8px gap, 1px #000 @ 10%, shadow 0 1px 1px @ 8% */
+.itinerary-hero__back {
+  @apply inline-flex h-[34px] w-fit items-center gap-2 rounded-full border border-black/10 bg-white px-3 font-primary text-sm font-medium leading-none text-[#02458B] shadow-[0_1px_1px_rgb(0_0_0/0.08)] transition-colors duration-300 hover:bg-black/5;
+}
+
+/* Align the action buttons to the bottom of the heading block (as in Figma) */
+.itinerary-hero__head {
+  @apply flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-10;
+}
+
+.itinerary-hero__actions {
+  @apply flex shrink-0 items-center gap-[5px];
+}
+
+/* Action buttons: Figma 48x38, radius 20, 1px #000 @ 12%, shadow 0 1px 1px @ 8% */
+.itinerary-hero__action {
+  @apply flex h-[38px] w-12 cursor-pointer items-center justify-center rounded-[20px] border border-black/12 bg-white shadow-[0_1px_1px_rgb(0_0_0/0.08)] transition-colors duration-300 hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02458B];
+}
+
+/* Hero gallery: 1 large image (left) + 2 tall images (right) */
+
+/* Figma gap between heading block and gallery is 52px on desktop */
+.itinerary-hero__gallery {
+  @apply mt-8 grid grid-cols-2 gap-3 md:gap-6 lg:mt-[52px];
+}
+
+.itinerary-hero__gallery[data-count="1"] {
+  @apply grid-cols-1;
+}
+
+.itinerary-hero__image {
+  @apply relative aspect-[3/4] w-full overflow-hidden rounded-br-[28px] lg:rounded-br-[40px];
+}
+
+.itinerary-hero__image img {
+  @apply object-cover;
+}
+
+/* Phones/tablets: with 3 images, the first spans the full row */
+.itinerary-hero__gallery[data-count="3"] > :first-child {
+  @apply col-span-2 aspect-[4/3];
+}
+
+/* Desktop: one row, 621 / 230 / 230 proportions, ~491px tall (measured from Figma) */
+@media (min-width: 1024px) {
+  .itinerary-hero__gallery[data-count="3"] {
+    grid-template-columns: 621fr 230fr 230fr;
+  }
+
+  .itinerary-hero__image,
+  .itinerary-hero__gallery[data-count="3"] > :first-child {
+    aspect-ratio: auto;
+    height: 491px;
+    grid-column: span 1;
+  }
+}
 
 /* Site Footer */
 

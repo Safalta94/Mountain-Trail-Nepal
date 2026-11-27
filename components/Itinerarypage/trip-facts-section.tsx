@@ -1,18 +1,8 @@
 import Image from "next/image";
 import { Reveal } from "@/components/ui/reveal";
-
-export interface TripFact {
-  label: string;
-  value: string;
-  icon: string;
-}
-
-export interface TripFacts {
-  tag: string;
-  items: TripFact[];
-}
-
-const FALLBACK_TRIP_FACTS: TripFacts = {
+import type { ItineraryTripFacts } from "@/lib/api/itinerary";
+  
+const FALLBACK_TRIP_FACTS: ItineraryTripFacts = {
   tag: "Trip Facts",
   items: [
     {
@@ -49,7 +39,7 @@ const FALLBACK_TRIP_FACTS: TripFacts = {
 };
 
 interface TripFactsSectionProps {
-  facts?: TripFacts;
+  facts?: ItineraryTripFacts;
 }
 
 export function TripFactsSection({
@@ -57,31 +47,30 @@ export function TripFactsSection({
 }: TripFactsSectionProps) {
   return (
     <section id="trip-facts" className="trip-facts__section">
-      <div className="container-med">
-        <Reveal className="trip-facts__card">
-          <span className="trip-facts__tag">{facts.tag}</span>
+      <Reveal className="trip-facts__card">
+        <span className="trip-facts__tag">{facts.tag}</span>
 
-          <dl className="trip-facts__list">
-            {facts.items.map((item) => (
-              <div key={item.label} className="trip-facts__item">
-                <div className="trip-facts__icon">
-                  <Image
-                    src={item.icon}
-                    alt=""
-                    aria-hidden="true"
-                    width={21}
-                    height={21}
-                  />
-                </div>
-                <div className="trip-facts__text">
-                  <dt>{item.label}</dt>
-                  <dd>{item.value}</dd>
-                </div>
+        <dl className="trip-facts__list">
+          {facts.items.map((item) => (
+            <div key={item.label} className="trip-facts__item">
+              <div className="trip-facts__icon">
+                <Image
+                  src={item.icon}
+                  alt=""
+                  aria-hidden="true"
+                  width={21}
+                  height={21}
+                />
               </div>
-            ))}
-          </dl>
-        </Reveal>
-      </div>
+
+              <div className="trip-facts__text">
+                <dt>{item.label}</dt>
+                <dd>{item.value}</dd>
+              </div>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
     </section>
   );
 }
