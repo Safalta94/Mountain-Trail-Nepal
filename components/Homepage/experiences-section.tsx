@@ -37,7 +37,7 @@ const FALLBACK_EXPERIENCES: HomepageExperiences = {
       image: "/images/experiences/wellness-treks.jpg",
       trips_count: 4,
       cta_label: "Explore Wellness Treks",
-      href: "/experiences/wellness-treks",
+      href: "/wellness-treks-journeys",
     },
     {
       title: "Weekend Wellness Retreats",
@@ -46,7 +46,7 @@ const FALLBACK_EXPERIENCES: HomepageExperiences = {
       image: "/images/experiences/weekend-retreats.jpg",
       trips_count: 10,
       cta_label: "Find Your Retreat",
-      href: "/experiences/weekend-retreats",
+      href: "/weekend-wellness-retreats",
     },
     {
       title: "Yoga, Meditation & Spirituality",
@@ -64,7 +64,7 @@ const FALLBACK_EXPERIENCES: HomepageExperiences = {
       image: "/images/experiences/sound-healing.jpg",
       trips_count: 4,
       cta_label: "Explore Healing Experiences",
-      href: "/experiences/healing",
+      href: "/ayurveda-sound-healing",
     },
   ],
   cta: { label: "Explore All Experiences", href: "/experiences" },
@@ -98,92 +98,89 @@ export function ExperiencesSection({
   experiences = FALLBACK_EXPERIENCES,
 }: ExperiencesSectionProps) {
   return (
-  <Section
-    id="experiences"
-    className="experiences__section"
-  >
-    <div className="experiences__leaf experiences__leaf--left">
-      <Image
-        src="/images/leaf-left.svg"
-        alt="Decorative leaf"
-        aria-hidden="true"
-        width={239}
-        height={253}
-      />
-    </div>
-    <div className="experiences__leaf experiences__leaf--right">
-      <Image
-        src="/images/leaf-right.svg"
-        alt="Decorative leaf"
-        aria-hidden="true"
-        width={183}
-        height={183}
-      />
-    </div>
-
-    <Reveal>
-      <SectionHeading
-        eyebrow={experiences.eyebrow}
-        title={experiences.title}
-        description={experiences.description}
-      />
-    </Reveal>
-
-   <div className="experiences__grid">
-  {experiences.items.map((item, i) => (
-    <Reveal
-      as="article"
-      key={item.title}
-      className="experiences__card"
-      delay={(i % 3) * 150}
-    >
-      <DriftMedia className="experiences__media">
-        <Link
-          href={item.href}
-          className="contents"
-          tabIndex={-1}
+    <Section id="experiences" className="experiences__section">
+      <div className="experiences__leaf experiences__leaf--left">
+        <Image
+          src="/images/leaf-left.svg"
+          alt="Decorative leaf"
           aria-hidden="true"
-        >
-          <div className="experiences__drift">
-            <Image
-              src={item.image}
-              alt={`${item.title} experience in Nepal`}
-              fill
-              sizes="(min-width: 1024px) 437px, (min-width: 768px) 50vw, 100vw"
-            />
-          </div>
-          <div className="experiences__badge">
-            {item.trips_count} {item.trips_count === 1 ? "Trip" : "Trips"}
-          </div>
-        </Link>
-      </DriftMedia>
-
-      <div className="experiences__body">
-        <div className="experiences__text">
-          <h2>
-            <Link href={item.href}>{item.title}</Link>
-          </h2>
-          <p>
-            <Link href={item.href} tabIndex={-1}>
-              {item.description}
-            </Link>
-          </p>
-        </div>
-
-        <div className="experiences__link">
-          <Link href={item.href}>
-            <span>{item.cta_label}</span>
-            <ArrowRight />
-          </Link>
-        </div>
+          width={239}
+          height={253}
+        />
       </div>
-    </Reveal>
-  ))}
-</div>
+      <div className="experiences__leaf experiences__leaf--right">
+        <Image
+          src="/images/leaf-right.svg"
+          alt="Decorative leaf"
+          aria-hidden="true"
+          width={183}
+          height={183}
+        />
+      </div>
 
-    <Reveal className="experiences__cta">
-      <Button href={experiences.cta.href}>{experiences.cta.label}</Button>
-    </Reveal>
-  </Section>
-);
+      <Reveal>
+        <SectionHeading
+          eyebrow={experiences.eyebrow}
+          title={experiences.title}
+          description={experiences.description}
+        />
+      </Reveal>
+
+      <div className="experiences__grid">
+        {experiences.items.map((item, i) => (
+          <Reveal
+            as="article"
+            key={item.title}
+            className="experiences__card"
+            delay={(i % 3) * 150}
+          >
+            <DriftMedia className="experiences__media">
+              <Link
+                href={item.href}
+                className="contents"
+                tabIndex={-1}
+                aria-hidden="true"
+              >
+                <div className="experiences__drift">
+                  <Image
+                    src={item.image}
+                    alt={`${item.title} experience in Nepal`}
+                    fill
+                    sizes="(min-width: 1024px) 437px, (min-width: 768px) 50vw, 100vw"
+                  />
+                </div>
+                <div className="experiences__badge">
+                  {item.trips_count} {item.trips_count === 1 ? "Trip" : "Trips"}
+                </div>
+              </Link>
+            </DriftMedia>
+
+            <div className="experiences__body">
+              <div className="experiences__text">
+                <h2>
+                  <Link href={item.href}>{item.title}</Link>
+                </h2>
+                <p>
+                  <Link href={item.href} tabIndex={-1}>
+                    {item.description}
+                  </Link>
+                </p>
+              </div>
+
+              <div className="experiences__link">
+                <Link href={item.href}>
+                  <span>{item.cta_label}</span>
+                  <ArrowRight />
+                </Link>
+              </div>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+
+      <Reveal className="experiences__cta">
+        <Button href={experiences.cta.href}>{experiences.cta.label}</Button>
+      </Reveal>
+    </Section>
+  );
 }

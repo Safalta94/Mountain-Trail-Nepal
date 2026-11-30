@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, ComponentProps, ReactNode } from "react";
 import Link from "next/link";
 
-type ButtonVariant = "primary" | "outline" | "glass";
+type ButtonVariant = "primary" | "secondary" | "outline" | "glass";
 
 type ButtonStyleProps = {
   children: ReactNode;
@@ -23,6 +23,9 @@ type ButtonProps = NativeButtonProps | LinkButtonProps;
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
     "bg-primary text-white gap-[10px] hover:bg-[#02458B] focus-visible:outline-primary",
+
+  secondary:
+  "bg-[#02458B] text-white gap-[10px] hover:bg-primary focus-visible:outline-[#02458B]",
 
   outline:
     "border border-white/30 text-white gap-2 hover:border-white/60 hover:bg-white/[0.08] focus-visible:outline-white",

@@ -2,7 +2,7 @@
 
 import type { MouseEvent, ReactNode } from "react";
 
-const MAX_SHIFT = 8; // how far the photo can drift, in px
+const MAX_SHIFT = 8;
 
 interface DriftMediaProps {
   className?: string;

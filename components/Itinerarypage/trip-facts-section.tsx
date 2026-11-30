@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Reveal } from "@/components/ui/reveal";
 import type { ItineraryTripFacts } from "@/lib/api/itinerary";
-  
+
 const FALLBACK_TRIP_FACTS: ItineraryTripFacts = {
   tag: "Trip Facts",
   items: [

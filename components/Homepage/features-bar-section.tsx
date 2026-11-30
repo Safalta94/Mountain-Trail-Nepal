@@ -52,8 +52,8 @@ export function FeaturesBarSection({
                 <Image
                   src={item.icon}
                   alt={`${item.title} icon`}
-                  width={24}
-                  height={24}
+                  width={22}
+                  height={22}
                 />
               </div>
 

@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
-import type { ItineraryBooking  } from "@/lib/api/itinerary";
+import type { ItineraryBooking } from "@/lib/api/itinerary";
 
-const FALLBACK_BOOKING: ItineraryBooking  = {
+const FALLBACK_BOOKING: ItineraryBooking = {
   priceLabel: "Starting from",
   price: 290,
   priceUnit: "USD / Person",
@@ -44,7 +45,7 @@ const FALLBACK_BOOKING: ItineraryBooking  = {
 };
 
 interface BookingCardProps {
-  data?: ItineraryBooking ;
+  data?: ItineraryBooking;
 }
 
 export function BookingCard({ data = FALLBACK_BOOKING }: BookingCardProps) {
@@ -109,32 +110,37 @@ export function BookingCard({ data = FALLBACK_BOOKING }: BookingCardProps) {
           </div>
 
           <div className="booking__actions">
-            <a
+            <Button
               href={data.reserve.href}
-              className="booking__btn booking__btn--primary btn-fx"
+              variant="primary"
+              className="w-full"
+              hideIcon
             >
               <Image
                 src="/images/booking/reserve.svg"
-                alt=""
+                alt="Reserve icon"
                 aria-hidden="true"
-                width={24}
-                height={24}
+                width={20}
+                height={20}
               />
-              <span>{data.reserve.label}</span>
-            </a>
-            <a
+              {data.reserve.label}
+            </Button>
+
+            <Button
               href={data.inquire.href}
-              className="booking__btn booking__btn--secondary btn-fx"
+              variant="secondary"
+              className="w-full"
+              hideIcon
             >
               <Image
                 src="/images/booking/inquire.svg"
-                alt=""
+                alt="Inquire icon"
                 aria-hidden="true"
-                width={24}
-                height={24}
+                width={17}
+                height={20}
               />
-              <span>{data.inquire.label}</span>
-            </a>
+              {data.inquire.label}
+            </Button>
           </div>
         </div>
 
@@ -147,7 +153,7 @@ export function BookingCard({ data = FALLBACK_BOOKING }: BookingCardProps) {
               <li key={item.label}>
                 <Image
                   src={item.icon}
-                  alt=""
+                  alt={`${item.label} icon`}
                   aria-hidden="true"
                   width={18}
                   height={18}

@@ -3,14 +3,13 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { resolveSlug } from "@/lib/api/resolve-slug";
 import ExperienceDetailTemplate from "@/modules/shared/experiences/template/experience-detail-template";
+import ServiceDetailTemplate from "@/modules/shared/services/template/service-deatil-template";
 import {
   getHeaderData,
   getViberHref,
   getWhatsappHref,
   mapHeaderMenu,
 } from "@/lib/api/header";
-
-// generateStaticParams and generateMetadata unchanged
 
 export default function SlugPage({ params }: PageProps<"/[slug]">) {
   return (
@@ -48,6 +47,10 @@ async function SlugContent({
   const content = await resolveSlug(slug);
 
   if (!content) notFound();
+
+  if (content.type === "service") {
+    return <ServiceDetailTemplate service={content.data} />;
+  }
 
   return <ExperienceDetailTemplate experience={content.data} />;
 }

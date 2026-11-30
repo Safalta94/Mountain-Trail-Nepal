@@ -42,77 +42,86 @@ const FALLBACK_JOURNEYS: HomepageJourneys = {
       duration: "8 Days",
       level: "Meditation",
       level_icon: "/images/meditation.svg",
-      href: "/experiences/kathmandu-yoga-sound-retreat",
+      href: "/yoga-meditation-retreat-ghandruk", // test link to the itinerary page
     },
   ],
 };
 
 interface JourneysSectionProps {
   journeys?: HomepageJourneys;
+  id?: string;
+  className?: string;
+  variant?: "default" | "compact";
 }
 
 export function JourneysSection({
   journeys = FALLBACK_JOURNEYS,
+  id = "journeys",
+  className = "pt-0 md:pt-0",
+  variant = "default",
 }: JourneysSectionProps) {
+  const isCompact = variant === "compact";
+
   return (
-  <Section
-    id="journeys"
-    className="pt-0 md:pt-0"
-  >
-    <Reveal>
-      <SectionHeading
-        eyebrow={journeys.eyebrow}
-        title={journeys.title}
-        description={journeys.description}
-      />
-    </Reveal>
+    <Section id={id} className={className}>
+      {isCompact ? (
+        <h2 className="journeys__heading">{journeys.title.join(" ")}</h2>
+      ) : (
+        <Reveal>
+          <SectionHeading
+            eyebrow={journeys.eyebrow}
+            title={journeys.title}
+            description={journeys.description}
+          />
+        </Reveal>
+      )}
 
-    <div className="journeys__grid">
-      {journeys.items.map((item, i) => (
-        <Reveal key={item.href} className="h-full" delay={i * 150}>
-          <div className="journeys__card">
-            <Link href={item.href}>
-              <div className="journeys__media">
-                <Image
-                  src={item.image}
-                  alt={`${item.title} in Nepal`}
-                  fill
-                  sizes="(min-width: 1024px) 322px, (min-width: 768px) 50vw, 100vw"
-                />
-              </div>
-
-              <div className="journeys__body">
-                <div className="journeys__meta">
-                  <div className="journeys__meta-item journeys__meta-item--duration">
-                    <Image
-                      src={CLOCK_ICON}
-                      alt="Duration"
-                      width={14}
-                      height={14}
-                    />
-                    <p>{item.duration}</p>
-                  </div>
-
-                  <div className="journeys__dot" aria-hidden="true" />
-
-                  <div className="journeys__meta-item journeys__meta-item--level">
-                    <Image
-                      src={item.level_icon}
-                      alt="Difficulty level"
-                      width={16}
-                      height={14}
-                    />
-                    <p>{item.level}</p>
-                  </div>
+      <div className="journeys__grid">
+        {journeys.items.map((item, i) => (
+          <Reveal key={item.href} className="h-full" delay={i * 150}>
+            <div className="journeys__card">
+              <Link href={item.href}>
+                <div className="journeys__media">
+                  <Image
+                    src={item.image}
+                    alt={`${item.title} in Nepal`}
+                    fill
+                    sizes="(min-width: 1024px) 322px, (min-width: 768px) 50vw, 100vw"
+                  />
                 </div>
 
-                <h3>{item.title}</h3>
-              </div>
-            </Link>
-          </div>
-        </Reveal>
-      ))}
-    </div>
-  </Section>
-);
+                <div className="journeys__body">
+                  <div className="journeys__meta">
+                    <div className="journeys__meta-item journeys__meta-item--duration">
+                      <Image
+                        src={CLOCK_ICON}
+                        alt="Duration"
+                        width={14}
+                        height={14}
+                      />
+                      <p>{item.duration}</p>
+                    </div>
+
+                    <div className="journeys__dot" aria-hidden="true" />
+
+                    <div className="journeys__meta-item journeys__meta-item--level">
+                      <Image
+                        src={item.level_icon}
+                        alt="Difficulty level"
+                        width={16}
+                        height={14}
+                      />
+                      <p>{item.level}</p>
+                    </div>
+                  </div>
+
+                  <h3>{item.title}</h3>
+                </div>
+              </Link>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
 }
