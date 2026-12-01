@@ -48,7 +48,7 @@ export function FeaturesBarSection({
         <ul>
           {items.map((item, i) => (
             <Reveal as="li" key={`${item.title}-${i}`} delay={i * 150}>
-              <div className="features-bar__icon" aria-hidden="true">
+              <div className="features-bar__icon">
                 <Image
                   src={item.icon}
                   alt={`${item.title} icon`}

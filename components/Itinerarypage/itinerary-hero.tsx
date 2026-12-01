@@ -50,7 +50,7 @@ export function ItineraryHeroSection({
             <Link href={hero.back.href} className="itinerary-hero__back">
               <Image
                 src="/images/itinerary/back.svg"
-                alt="Back arrow"
+                alt=""
                 aria-hidden="true"
                 width={12}
                 height={10}
@@ -75,7 +75,7 @@ export function ItineraryHeroSection({
                 const icon = (
                   <Image
                     src={`/images/itinerary/${name}.svg`}
-                    alt={label}
+                    alt=""
                     aria-hidden="true"
                     width={18}
                     height={16}

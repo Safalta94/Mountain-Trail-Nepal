@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useId, useState } from "react";
 import { Reveal } from "@/components/ui/reveal";
 import type { ItineraryFaq } from "@/lib/api/itinerary";
@@ -63,24 +64,16 @@ export function FaqSection({
                     className="faq__trigger"
                   >
                     <span className="faq__question">{faq.question}</span>
-                    <span
-                      className="faq__chevron"
-                      data-open={isOpen}
+                    <span className="faq__chevron" data-open={isOpen}>
+                    <Image
+                      src="/images/itinerary/chevron.svg"
+                      alt="Toggle answer"
                       aria-hidden="true"
-                    >
-                      <svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 12 12"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M2.5 4.5 6 8l3.5-3.5" />
-                      </svg>
-                    </span>
+                      width={9}
+                      height={5}
+                      className="faq__chevron-icon"
+                    />
+                  </span>
                   </button>
                 </h3>
 

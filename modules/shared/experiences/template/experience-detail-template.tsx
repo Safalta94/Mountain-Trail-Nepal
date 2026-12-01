@@ -50,7 +50,7 @@ export default function ExperienceDetailTemplate({
         <JourneysSection
           journeys={experience.related}
           id="related-journeys"
-          className="pt-8 md:pt-20"
+          className="pt-10 md:pt-20"
           variant="compact"
         />
       )}

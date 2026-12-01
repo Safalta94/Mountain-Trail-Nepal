@@ -75,7 +75,7 @@ export function DetailItinerarySection({
                   <span className="itinerary-detail__chevron">
                     <Image
                       src="/images/itinerary/chevron.svg"
-                      alt={isOpen ? "Collapse day details" : "Expand day details"}
+                      alt="Toggle day details"
                       aria-hidden="true"
                       width={9}
                       height={5}
@@ -149,18 +149,18 @@ export function DetailItinerarySection({
         </div>
       </Reveal>
 
-      <Reveal className="itinerary-detail__map">
-        <h2 className="overview__title">Map</h2>
+        <Reveal className="itinerary-detail__map">
+          <h2 className="overview__title">Map</h2>
           <div className="itinerary-detail__map-frame">
             <Image
               src={MAP_IMAGE.src}
               alt={MAP_IMAGE.alt}
               width={MAP_IMAGE.width}
               height={MAP_IMAGE.height}
-              sizes="(min-width: 768px) 750px, 100vw"
-              className="itinerary-detail__map-image pt-[32px]"
+              sizes="(min-width: 1024px) 750px, 100vw"
+              className="itinerary-detail__map-image"
             />
-        </div>
+          </div>
       </Reveal>
     </section>
   );
