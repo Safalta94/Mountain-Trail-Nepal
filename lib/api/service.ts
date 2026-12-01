@@ -10,6 +10,7 @@ export type Service = {
   image: string;
   hero?: {
     title: string | string[];
+    description?: string;
     cta: HomepageCta;
     image: string;
     image_alt: string;
@@ -29,6 +30,9 @@ export type Service = {
   // Same shape and component as the homepage TestimonialsSection
   testimonials?: HomepageTestimonials;
 };
+
+export type ServiceHero = NonNullable<Service["hero"]>;
+export type ServiceIntro = NonNullable<Service["intro"]>;
 
 const USE_MOCK_DATA = true;
 
@@ -59,15 +63,17 @@ const MOCK_SERVICES: Service[] = [
     image: "/images/experiences/yoga.jpg",
     hero: {
       title: ["Yoga, meditation", "& spirituality"],
-      cta: { label: "Explore Retreats", href: "#trips" },
-      image: "/images/experiences/yoga.jpg",
+      description:
+        "Want to reconnect with yourself in the Himalayas? Experience a 3-day mindful sanctuary high in the Annapurna foothills with ancient stone alleys, sunrise pranayama, singing bowl resonance, and warm Gurung hospitality.",
+      cta: { label: "Explore All Experiences", href: "#trips" },
+      image: "/images/services/yoga-hero.jpg",
       image_alt: "Woman meditating in a peaceful mountain setting",
     },
     intro: {
-      title: "The serene topography of renewal",
+      title: "The sacred geography of renewal",
       paragraphs: [
-        "Find space to slow down through yoga practices, meditation, and meaningful spiritual experiences in the Himalayas.",
-        "Replace with the real intro paragraph from the API.",
+        "For millennia, sages, rishis, and Buddhist masters retreated into the high folds of the Himalayas. The physical mass of these ancient tectonic giants alters the nervous system: air saturated with pristine negative ions, skies unfiltered by city luminescence, and an acoustic silence so total you hear your own heartbeat settle into equilibrium.",
+        "At Mountain Trail Nepal, spirituality is neither an aesthetic trend nor a rigid dogma. It is an intentional homecoming. We convene at the literal meeting point of Vedic science and Tibetan Vajrayana traditions, walking trails where every ridge carries prayer flags whispering compassion into the mountain wind.",
       ],
       image: "/images/itinerary/hero-1.jpg",
       image_alt: "Meditating with the Annapurna range behind",
