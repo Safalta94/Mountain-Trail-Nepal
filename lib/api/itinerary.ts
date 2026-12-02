@@ -270,21 +270,21 @@ const MOCK_ITINERARIES: Itinerary[] = [
         {
           day: "Day 04",
           title: "Arrival in Ghandruk",
-          description: "Replace with the real Day 04 description.",
+          description: "Greet the Annapurna range with a final sunrise meditation, then enjoy breakfast before the drive back to Pokhara.",
           meals: "All Meals (B, L, D)",
           accommodation: "Tents & Homestay",
         },
         {
           day: "Day 05",
           title: "Arrival in Ghandruk",
-          description: "Replace with the real Day 05 description.",
+          description: "Greet the Annapurna range with a final sunrise meditation, then enjoy breakfast before the drive back to Pokhara.",
           meals: "All Meals (B, L, D)",
           accommodation: "Tents & Homestay",
         },
         {
           day: "Day 06",
           title: "Arrival in Ghandruk",
-          description: "Replace with the real Day 06 description.",
+          description: "Greet the Annapurna range with a final sunrise meditation, then enjoy breakfast before the drive back to Pokhara.",
           meals: "All Meals (B, L, D)",
           accommodation: "Tents & Homestay",
         },
@@ -429,15 +429,15 @@ const MOCK_ITINERARIES: Itinerary[] = [
       },
       {
         question: "Can beginners participate in the Chitwan jungle walk and jeep safari?",
-        answer: "Replace with the real answer.",
+        answer: "During safari in Chitwan, you may encounter one-horned rhinoceros, spotted deer, wild boars, monkeys, and a variety of bird species. Chitwan National Park is also home to Bengal tigers, leopards, sloth bears, and other elusive animals. Wildlife sightings are never guaranteed, as animals move freely through their natural habitats.",
       },
       {
         question: "Is Chitwan suitable for birdwatching and nature photography?",
-        answer: "Replace with the real answer.",
+        answer: "During safari in Chitwan, you may encounter one-horned rhinoceros, spotted deer, wild boars, monkeys, and a variety of bird species. Chitwan National Park is also home to Bengal tigers, leopards, sloth bears, and other elusive animals. Wildlife sightings are never guaranteed, as animals move freely through their natural habitats.",
       },
       {
         question: "Is a jungle walk safe for visitors?",
-        answer: "Replace with the real answer.",
+        answer: "During safari in Chitwan, you may encounter one-horned rhinoceros, spotted deer, wild boars, monkeys, and a variety of bird species. Chitwan National Park is also home to Bengal tigers, leopards, sloth bears, and other elusive animals. Wildlife sightings are never guaranteed, as animals move freely through their natural habitats.",
       },
     ],
     related: {

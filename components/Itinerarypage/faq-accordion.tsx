@@ -13,15 +13,15 @@ const FALLBACK_FAQS: ItineraryFaq[] = [
   },
   {
     question: "Can beginners participate in the Chitwan jungle walk and jeep safari?",
-    answer: "Replace with the real answer.",
+    answer: "During safari in Chitwan, you may encounter one-horned rhinoceros, spotted deer, wild boars, monkeys, and a variety of bird species. Chitwan National Park is also home to Bengal tigers, leopards, sloth bears, and other elusive animals. Wildlife sightings are never guaranteed, as animals move freely through their natural habitats.",
   },
   {
     question: "Is Chitwan suitable for birdwatching and nature photography?",
-    answer: "Replace with the real answer.",
+    answer: "During safari in Chitwan, you may encounter one-horned rhinoceros, spotted deer, wild boars, monkeys, and a variety of bird species. Chitwan National Park is also home to Bengal tigers, leopards, sloth bears, and other elusive animals. Wildlife sightings are never guaranteed, as animals move freely through their natural habitats.",
   },
   {
     question: "Is a jungle walk safe for visitors?",
-    answer: "Replace with the real answer.",
+    answer: "During safari in Chitwan, you may encounter one-horned rhinoceros, spotted deer, wild boars, monkeys, and a variety of bird species. Chitwan National Park is also home to Bengal tigers, leopards, sloth bears, and other elusive animals. Wildlife sightings are never guaranteed, as animals move freely through their natural habitats.",
   },
 ];
 

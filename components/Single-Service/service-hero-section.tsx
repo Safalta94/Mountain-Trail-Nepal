@@ -4,11 +4,22 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import type { ServiceHero } from "@/lib/api/service";
 
+const FALLBACK_HERO: ServiceHero = {
+  title: ["Yoga, meditation", "& spirituality"],
+  description:
+    "Want to reconnect with yourself in the Himalayas? Experience a 3-day mindful sanctuary high in the Annapurna foothills with ancient stone alleys, sunrise pranayama, singing bowl resonance, and warm Gurung hospitality.",
+  cta: { label: "Explore All Experiences", href: "#trips" },
+  image: "/images/services/yoga-hero.jpg",
+  image_alt: "Woman meditating in a peaceful mountain setting",
+};
+
 interface ServiceHeroSectionProps {
-  hero: ServiceHero;
+  hero?: ServiceHero;
 }
 
-export function ServiceHeroSection({ hero }: ServiceHeroSectionProps) {
+export function ServiceHeroSection({
+  hero = FALLBACK_HERO,
+}: ServiceHeroSectionProps) {
   return (
     <section id="service-hero" className="service-hero__section">
       <div className="service-hero__pattern">
@@ -30,7 +41,7 @@ export function ServiceHeroSection({ hero }: ServiceHeroSectionProps) {
               title={hero.title}
               description={hero.description}
               className="max-w-[600px] mb-0!"
-              descriptionClassName="mt-6! md:mt-8!"
+              descriptionClassName="mt-6! md:mt-4!"
             />
 
             <Reveal delay={250}>

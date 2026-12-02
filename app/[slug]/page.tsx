@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { resolveSlug } from "@/lib/api/resolve-slug";
 import ExperienceDetailTemplate from "@/modules/shared/experiences/template/experience-detail-template";
-import ServiceDetailTemplate from "@/modules/shared/services/template/service-deatil-template";
+import ServiceDetailTemplate from "@/modules/shared/services/template/service-detailed-template";
 import {
   getHeaderData,
   getViberHref,

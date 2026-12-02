@@ -22,10 +22,10 @@ type ButtonProps = NativeButtonProps | LinkButtonProps;
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary text-white gap-[10px] hover:bg-[#02458B] focus-visible:outline-primary",
+    "bg-primary text-white gap-[10px] hover:bg-[#FF8A1F] focus-visible:outline-primary",
 
   secondary:
-  "bg-[#02458B] text-white gap-[10px] hover:bg-primary focus-visible:outline-[#02458B]",
+  "bg-[#02458B] text-white gap-[10px] hover:bg-[#1A66B8] focus-visible:outline-[#02458B]",
 
   outline:
     "border border-white/30 text-white gap-2 hover:border-white/60 hover:bg-white/[0.08] focus-visible:outline-white",
