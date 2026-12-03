@@ -11,4 +11,6 @@ export const API_ENDPOINTS = {
     `${apiBaseUrl}/itinerary/${encodeURIComponent(slug)}`,
   services: `${apiBaseUrl}/services`,
   blog: `${apiBaseUrl}/blog`,
-} as const;
+  blogSlug: ({ slug }: { slug: string }) =>
+  `${apiBaseUrl}/blog/${encodeURIComponent(slug)}`,
+} as const; 
