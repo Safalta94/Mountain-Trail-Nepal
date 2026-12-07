@@ -27,7 +27,7 @@ export function SingleBlogHero({
   return (
     <Section
       id="single-blog-hero"
-      className="single-blog-hero__section md:py-8"
+      className="single-blog-hero__section"
     >
       <div className="service-hero__pattern">
         <Image

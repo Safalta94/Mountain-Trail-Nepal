@@ -97,10 +97,12 @@ function Stars({ rating }: { rating: number }) {
 
 interface TestimonialsSectionProps {
   testimonials?: HomepageTestimonials;
+  className?: string;
 }
 
 export function TestimonialsSection({
   testimonials = FALLBACK_TESTIMONIALS,
+  className,
 }: TestimonialsSectionProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
@@ -124,7 +126,7 @@ export function TestimonialsSection({
   }, [emblaApi, onSelect]);
 
   return (
-    <Section id="testimonials">
+    <Section id="testimonials" className={className}>
       <Reveal>
         <SectionHeading
           eyebrow={testimonials.eyebrow}

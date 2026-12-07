@@ -1,7 +1,7 @@
 import { Section, SectionHeading } from "@/components/layouts/section";
 import { Reveal } from "@/components/ui/reveal";
 import type { HomepageLocalFavorites } from "@/lib/api/homepage";
-import { LocalFavoritesCarousel } from "@/modules/shared/homepage/local-favorites-carousel";
+import { LocalFavoritesCarousel } from "@/modules/shared/components/homepage/local-favorites-carousel";
 
 const FALLBACK_LOCAL_FAVORITES: HomepageLocalFavorites = {
   eyebrow: "Local favorites",

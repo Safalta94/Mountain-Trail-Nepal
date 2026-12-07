@@ -357,10 +357,6 @@ html {
   @apply flex w-11 h-11 shrink-0 items-center justify-center rounded-xl bg-[#ECECEE];
 }
 
-/* .features-bar__icon img {
-  @apply size-6;
-} */
-
 .features-bar__text {
   @apply flex flex-col gap-4 text-center min-[500px]:text-left;
 }
@@ -989,7 +985,6 @@ html {
   @apply pt-6 lg:pt-[31px];
 }
 
-/* .container-med adds py-10 on mobile; drop it so pt-6 above is the only top spacing */
 .itinerary-hero__section > .container-med {
   @apply py-0;
 }
@@ -1002,7 +997,6 @@ html {
   @apply inline-flex h-[34px] w-fit items-center gap-2 rounded-full border border-black/10 bg-white px-3 font-primary text-sm font-medium leading-none text-[#02458B] shadow-[0_1px_1px_rgb(0_0_0/0.08)] transition-colors duration-300 hover:bg-black/5;
 }
 
-/* Stack title + actions until lg; a 750px title can't share a row with actions at 768px */
 .itinerary-hero__head {
   @apply flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10;
 }
@@ -1015,8 +1009,6 @@ html {
   @apply flex h-[38px] w-12 cursor-pointer items-center justify-center rounded-[20px] border border-black/12 bg-white shadow-[0_1px_1px_rgb(0_0_0/0.08)] transition-colors duration-300 hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02458B];
 }
 
-/* Gallery: MOBILE (< 640px)
-   hero image on top, two images side by side below */
 .itinerary-hero__gallery {
   @apply mt-6 grid grid-cols-2 gap-3 lg:mt-[52px];
 }
@@ -1042,7 +1034,6 @@ html {
   @apply col-span-2 aspect-[4/3];
 }
 
-/* TABLET (640px - 1023px) */
 @media (min-width: 640px) {
   .itinerary-hero__gallery {
     @apply gap-4 md:gap-6;
@@ -1058,7 +1049,6 @@ html {
   }
 }
 
-/* DESKTOP (1024px+): hero image + two tall images in one row */
 @media (min-width: 1024px) {
   .itinerary-hero__gallery[data-count="3"] {
     grid-template-columns: 621fr 230fr 230fr;
@@ -1073,16 +1063,11 @@ html {
   .itinerary-hero__gallery[data-count="2"] > :first-child {
     aspect-ratio: auto;
     grid-column: span 1;
-    /* scales from ~420px at 1024px up to the 491px design height */
     height: clamp(420px, 42vw, 491px);
   }
 }
 
 /* Trip Facts Section */
-
-/* .trip-facts__section {
-  @apply py-6;
-} */
 
 .trip-facts__card {
   @apply relative w-full rounded-lg border border-black/20 bg-[#F7F7F8] px-4 pb-4 pt-7 shadow-[0_1px_1px_0_rgb(0_0_0/0.08)] sm:p-5 sm:pt-7;
@@ -1277,7 +1262,6 @@ html {
   @apply pointer-events-none absolute right-[14px] top-1/2 -translate-y-1/2 text-body;
 }
 
-/* Stacks under 400px so label and price don't squeeze each other */
 .booking__total {
   @apply flex flex-col items-start gap-3 rounded-lg border border-dashed border-black/20 bg-[#E2F0FF] p-[14px] min-[400px]:flex-row min-[400px]:items-center min-[400px]:justify-between min-[400px]:gap-6;
 }
@@ -1297,10 +1281,6 @@ html {
 .booking__actions {
   @apply flex flex-col gap-2;
 }
-
-/* .booking__actions > a {
-  @apply flex h-[47px] w-full items-center justify-center gap-3 rounded-full px-5 py-0 shadow-none;
-} */
 
 .booking__btn {
   @apply h-[47px] relative flex w-full items-center justify-center gap-3 overflow-hidden rounded-full px-5 py-[18px] font-primary text-base font-normal leading-[11px] text-white;
@@ -1801,11 +1781,11 @@ html {
 /* Service Hero Section */
 
 .service-hero__section {
-  @apply relative overflow-hidden bg-[#F7F7F8] py-4 md:py-12 lg:py-14;
+  @apply relative overflow-hidden bg-[#F7F7F8] md:pb-[80px] lg:pb-[80px];
 }
 
 .service-hero__section > .container {
-  @apply py-0;
+  @apply pt-[30px];
 }
 
 .service-hero__pattern {
@@ -2046,7 +2026,6 @@ html {
   @apply flex flex-col;
 }
 
-/* Each item: 22px above and below, divider underneath (same as testimonials) */
 .service-activities__item {
   @apply relative py-[22px];
 }
@@ -2116,10 +2095,6 @@ html {
 
 /* Service Guides Section */
 
-.service-guides__section {
-  padding-top: 0;
-}
-
 .service-guides__section > .container {
   padding-top: 0;
 }
@@ -2132,7 +2107,6 @@ html {
   @apply flex shrink-0 items-center gap-3;
 }
 
-/* Arrows. arrow.svg points RIGHT by default */
 .service-guides__arrow {
   display: flex;
   width: 41px;
@@ -2159,13 +2133,11 @@ html {
   max-width: none;
 }
 
-/* Prev: white circle, dark ← (flipped) */
 .service-guides__arrow--prev img {
   transform: scaleX(-1);
   filter: brightness(0);
 }
 
-/* Next: orange circle, white → */
 .service-guides__arrow--next {
   border-color: transparent;
   background: var(--primary);
@@ -2206,7 +2178,6 @@ html {
   @apply object-cover;
 }
 
-/* Glass pieces (name, role, +/x button): white 22%, 10% stroke, 11.4px blur */
 .service-guides__glass {
   @apply absolute z-10 flex h-[33px] items-center border border-white/10 bg-white/[0.22] font-primary text-base font-normal leading-none text-white backdrop-blur-[11.4px];
 }
@@ -2234,7 +2205,7 @@ html {
   height: 14px;
   flex-shrink: 0;
 }
-/* Bio overlay (opens with the + button) */
+
 .service-guides__overlay {
    @apply absolute inset-0 z-[5] flex items-center justify-center bg-black/35 px-[34px] backdrop-blur-[40px] max-lg:px-6 max-lg:py-14;
   opacity: 0;
@@ -2268,6 +2239,8 @@ html {
     transition: none;
   }
 }
+
+
 
 @media (max-width: 479px) {
     .service-guides__glass {
@@ -2439,7 +2412,7 @@ html {
 /*single-blog*/
 
 .single-blog-hero__section {
-  @apply relative overflow-hidden bg-[#F7F7F8] py-8;
+  @apply relative overflow-hidden bg-[#F7F7F8];
 }
 
 .single-blog-hero__pattern {
@@ -2483,7 +2456,7 @@ html {
 /* Single Blog Content Section */
 
 .blog-content__section {
-  @apply md:pt-[52px] md:pb-20;
+  @apply md:pt-[80px] md:pb-20;
 }
 
 .blog-content__layout {
@@ -2632,7 +2605,7 @@ html {
 /* Single Blog Related Section */
 
 .blog-related__section {
-  @apply bg-[#F7F7F8] md:py-[71px];
+  @apply bg-[#F7F7F8] md:py-[80px];
 }
 
 .blog-related__head {
@@ -2707,7 +2680,6 @@ html {
   @apply size-full;
 }
 
-/* 600 + 243 + 517 = 1360 */
 .contact-hero__inner {
   @apply relative z-10 flex flex-col gap-12 lg:flex-row lg:items-center lg:justify-between lg:gap-10;
 }
@@ -2732,7 +2704,6 @@ html {
   @apply block;
 }
 
-/* Details: 20px above and below each divider */
 .contact-hero__list {
   @apply flex w-fit max-w-full flex-col;
 }
@@ -2837,7 +2808,10 @@ a.contact-hero__detail {
 }
 
 .contact-form__caret {
-  @apply pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-body;
+  @apply pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 opacity-60;
+  width: 9.33px;
+  height: 7px;
+  max-width: none;
 }
 
 .contact-form__date {
@@ -2865,13 +2839,7 @@ a.contact-hero__detail {
 }
 
 .contact-form__submit {
-  @apply flex h-[47px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-5 font-primary text-base font-normal leading-6 text-white transition-opacity duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02458B];
-}
-
-@media (hover: hover) {
-  .contact-form__submit:hover {
-    @apply opacity-90;
-  }
+  @apply h-[47px] w-full;
 }
 
 .contact-form__note {
@@ -2880,13 +2848,16 @@ a.contact-hero__detail {
 
 @media (prefers-reduced-motion: reduce) {
   .contact-form__control,
-  .contact-form__submit,
   a.contact-hero__detail {
     transition: none;
   }
 }
 
 /* About: shared eyebrow */
+
+.about-intro__section > .container {
+  @apply pb-0 md:pt-20;
+}
 
 .about-eyebrow {
   @apply font-primary text-trim text-[11px] font-semibold uppercase leading-7 tracking-[2px] text-body;
@@ -2897,7 +2868,7 @@ a.contact-hero__detail {
 }
 
 .about-intro__inner {
-  @apply flex flex-col gap-6 md:pb-[80px] lg:flex-row lg:items-start lg:justify-between lg:gap-10 xl:gap-[160px];
+  @apply flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-10 xl:gap-[160px];
 }
 
 .about-intro__heading {
@@ -2956,7 +2927,7 @@ a.contact-hero__detail {
 }
 
 .about-philosophy__section > .container {
-  @apply md:py-16;
+  @apply md:py-20;
 }
 
 .about-philosophy__inner {
@@ -2991,17 +2962,15 @@ a.contact-hero__detail {
   @apply font-primary text-trim text-base font-normal leading-6 text-body;
 }
 
-/* About Mission & Vision Section (600 + 24 + 600 = 1224) */
+/* About Mission & Vision Section */
 
 .about-mv__section > .container {
-  @apply md:pt-16 md:pb-20;
+  @apply pb-0 md:pt-20 md:pb-0;
 }
-
 .about-mv__grid {
   @apply mx-auto grid w-full max-w-[1224px] grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-6;
 }
 
-/* Rest: light card. Active (hover/focus): blue card with white text and icon */
 .about-mv__card {
   @apply flex h-full flex-col gap-6 rounded-br-[28px] bg-[#EDEDEF] p-5 transition-colors duration-500 ease-out sm:gap-8 sm:p-6 lg:rounded-br-[40px];
 }
@@ -3058,6 +3027,57 @@ a.contact-hero__detail {
   .about-mv__description {
     transition: none;
   }
+}
+
+/* Traveler Reviews Hero (layout reused from service-hero__*) */
+
+.reviews-hero__section {
+  @apply md:pb-[35px] lg:pb-[35px];
+}
+
+/* Play button: 60 x 60, centered on the image */
+.reviews-hero__play {
+  @apply absolute left-1/2 top-1/2 z-10 size-[60px] -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full transition-transform duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white;
+}
+
+.reviews-hero__play img {
+  @apply size-full;
+}
+
+@media (hover: hover) {
+  .reviews-hero__play:hover {
+    @apply scale-110;
+  }
+}
+
+/* Stats: 218 + 12 + 218 = 448, 16 from the left */
+.reviews-hero__stats {
+  @apply absolute inset-x-4 bottom-[19px] z-10 flex gap-3 xl:right-auto xl:w-[448px];
+}
+
+.reviews-hero__stat {
+  @apply flex min-w-0 flex-1 flex-col gap-4 rounded-lg border border-white/[0.31] bg-white/[0.22] p-4 backdrop-blur-[30px] sm:gap-5 sm:p-5;
+}
+
+.reviews-hero__stat-value {
+  @apply font-secondary text-trim text-[22px] leading-7 text-white sm:text-[28px] sm:leading-9;
+}
+
+.reviews-hero__stat-text {
+  @apply flex flex-col gap-3;
+}
+
+.reviews-hero__stat-label {
+  @apply font-primary text-trim text-base font-normal leading-6 tracking-[-0.32px] text-white sm:text-lg;
+}
+
+.reviews-hero__stat-caption {
+  @apply font-primary text-trim text-xs font-semibold uppercase leading-4 tracking-[0.3px] text-white;
+}
+
+/* Inline video (mp4 or YouTube embed) covers the image */
+.reviews-hero__video {
+  @apply absolute inset-0 z-20 size-full border-0 bg-black object-cover;
 }
 
 /* Site Footer */

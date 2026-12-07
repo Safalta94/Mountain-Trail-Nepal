@@ -1,25 +1,51 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
 import { Reveal } from "@/components/ui/reveal";
-import type { FaqItem } from "@/lib/api/faq";
+import type { FaqPage } from "@/lib/api/faq";
+import { FaqAccordion } from "@/modules/shared/components/faq/faq-accordion";
 
-interface FaqHeroProps {
-  title: string;
-  items: FaqItem[];
+const JUNGLE_WALK_ITEM = {
+  question: "Is a jungle walk safe for visitors?",
+  answer:
+    "Jungle walks are guided by trained naturalists who follow strict safety practices.",
+};
+
+const FALLBACK_FAQ: FaqPage = {
+  title: "Frequently Asked Questions",
+  items: [
+    {
+      question: "What wildlife can I see during a Chitwan safari?",
+      answer:
+        "During safari in Chitwan, you may encounter one-horned rhinoceroses, spotted deer, wild boars, monkeys, and a variety of bird species. Chitwan National Park is also home to Bengal tigers, leopards, sloth bears, and other elusive animals. Wildlife sightings are never guaranteed, as animals move freely through their natural habitats.",
+    },
+    {
+      question:
+        "Can beginners participate in the Chitwan jungle walk and jeep safari?",
+      answer:
+        "Yes. Both activities are suitable for beginners and are led by experienced local guides.",
+    },
+    {
+      question: "Is Chitwan suitable for birdwatching and nature photography?",
+      answer:
+        "Yes. Chitwan is one of the best places in Nepal for birdwatching and wildlife photography.",
+    },
+    JUNGLE_WALK_ITEM,
+    JUNGLE_WALK_ITEM,
+    JUNGLE_WALK_ITEM,
+    JUNGLE_WALK_ITEM,
+  ],
+};
+
+interface FaqHeroSectionProps {
+  faq?: FaqPage;
 }
 
-export function FaqHero({ title, items }: FaqHeroProps) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
+export function FaqHeroSection({ faq = FALLBACK_FAQ }: FaqHeroSectionProps) {
   return (
     <section id="faq" className="faq-page__section">
-      <div className="faq-page__pattern">
+      <div className="faq-page__pattern" aria-hidden="true">
         <Image
           src="/images/services/hero-pattern.svg"
           alt=""
-          aria-hidden="true"
           width={342}
           height={342}
         />
@@ -28,57 +54,11 @@ export function FaqHero({ title, items }: FaqHeroProps) {
       <div className="container">
         <div className="faq-page__inner">
           <Reveal>
-            <h1 className="faq-page__title">{title}</h1>
+            <h1 className="faq-page__title">{faq.title}</h1>
           </Reveal>
 
           <Reveal>
-            <div className="faq__list faq-page__list">
-              {items.map((item, index) => {
-                const isOpen = openIndex === index;
-                const triggerId = `faq-trigger-${index}`;
-                const panelId = `faq-panel-${index}`;
-
-                return (
-                  <div key={index} className="faq__item">
-                    <h2 className="faq__heading">
-                      <button
-                        type="button"
-                        id={triggerId}
-                        className="faq__trigger"
-                        aria-expanded={isOpen}
-                        aria-controls={panelId}
-                        onClick={() => setOpenIndex(isOpen ? null : index)}
-                      >
-                        <span className="faq__question">{item.question}</span>
-                        <span className="faq__chevron" data-open={isOpen}>
-                          <Image
-                            src="/images/itinerary/chevron.svg"
-                            alt=""
-                            aria-hidden="true"
-                            width={9}
-                            height={5}
-                            className="faq__chevron-icon"
-                          />
-                        </span>
-                      </button>
-                    </h2>
-
-                    <div
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={triggerId}
-                      className="faq__panel"
-                      data-open={isOpen}
-                      inert={!isOpen}
-                    >
-                      <div className="faq__panel-inner">
-                        <p className="faq__answer">{item.answer}</p>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            <FaqAccordion items={faq.items} />
           </Reveal>
         </div>
       </div>

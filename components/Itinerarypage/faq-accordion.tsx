@@ -3,15 +3,15 @@
 import Image from "next/image";
 import { useId, useState } from "react";
 import { Reveal } from "@/components/ui/reveal";
-import type { ItineraryFaq } from "@/lib/api/itinerary";
+import type { FaqItem  } from "@/lib/api/faq";
 
-const FALLBACK_FAQS: ItineraryFaq[] = [
+const FALLBACK_FAQS: FaqItem [] = [
   {
     question: "What wildlife can I see during a Chitwan safari?",
     answer:
       "During safari in Chitwan, you may encounter one-horned rhinoceros, spotted deer, wild boars, monkeys, and a variety of bird species. Chitwan National Park is also home to Bengal tigers, leopards, sloth bears, and other elusive animals. Wildlife sightings are never guaranteed, as animals move freely through their natural habitats.",
   },
-  {
+  {       
     question: "Can beginners participate in the Chitwan jungle walk and jeep safari?",
     answer: "During safari in Chitwan, you may encounter one-horned rhinoceros, spotted deer, wild boars, monkeys, and a variety of bird species. Chitwan National Park is also home to Bengal tigers, leopards, sloth bears, and other elusive animals. Wildlife sightings are never guaranteed, as animals move freely through their natural habitats.",
   },
@@ -26,7 +26,7 @@ const FALLBACK_FAQS: ItineraryFaq[] = [
 ];
 
 interface FaqSectionProps {
-  faqs?: ItineraryFaq[];
+  faqs?: FaqItem [];
   title?: string;
   defaultOpen?: number | null;
 }

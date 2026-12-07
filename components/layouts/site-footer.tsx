@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { NewsletterForm } from "@/components/ui/newsletter-form";
 import { SectionHeading } from "@/components/layouts/section";
-import FooterBackground from "@/modules/shared/homepage/footer-background";
+import FooterBackground from "@/modules/shared/components/homepage/footer-background";
 
 type SocialPlatform = "facebook" | "instagram" | "youtube" | "x";
 

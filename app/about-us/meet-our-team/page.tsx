@@ -1,13 +1,6 @@
 import type { Metadata } from "next";
-import { SiteHeader } from "@/components/layouts/site-header";
-import MeetOurTeamTemplate from "@/modules/shared/about/meet-our-team-template";
 import { getMeetOurTeamPage } from "@/lib/api/meet-our-team";
-import {
-  getHeaderData,
-  getViberHref,
-  getWhatsappHref,
-  mapHeaderMenu,
-} from "@/lib/api/header";
+import MeetOurTeamTemplate from "@/modules/shared/components/about/meet-our-team-template";
 
 export const metadata: Metadata = {
   title: "Meet Our Team | Mountain Trail Nepal",
@@ -15,22 +8,8 @@ export const metadata: Metadata = {
     "Meet the passionate local people who make every Mountain Trail journey meaningful.",
 };
 
-export default async function MeetOurTeamPage() {
-  const [header, page] = await Promise.all([
-    getHeaderData(),
-    getMeetOurTeamPage(),
-  ]);
+export default async function MeetOurTeam() {
+  const page = await getMeetOurTeamPage();
 
-  return (
-    <>
-      <SiteHeader
-        navigation={mapHeaderMenu(header?.menu)}
-        logo={header?.header_logo || null}
-        whatsappHref={getWhatsappHref(header?.whatsapp_number)}
-        viberHref={getViberHref(header?.viber_number)}
-      />
-
-      <MeetOurTeamTemplate page={page} />
-    </>
-  );
+  return <MeetOurTeamTemplate page={page} />;
 }

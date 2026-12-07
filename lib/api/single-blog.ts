@@ -1,4 +1,5 @@
 import { API_ENDPOINTS } from "./endpoints";
+import type { HomepageCta } from "./homepage";
 
 export type BlogHero = {
   category: string;
@@ -37,7 +38,7 @@ export type BlogRelatedItem = {
 
 export type BlogRelated = {
   title: string;
-  cta: { label: string; href: string };
+  cta: HomepageCta;
   items: BlogRelatedItem[];
 };
 
@@ -119,7 +120,7 @@ const MOCK_BLOG: Omit<Blog, "slug"> = {
       },
     ],
   },
-   related: {
+  related: {
     title: "Keep reading",
     cta: { label: "Explore all Blogs", href: "/blog" },
     items: [
@@ -152,7 +153,6 @@ const MOCK_BLOG: Omit<Blog, "slug"> = {
 };
 
 export async function getBlogBySlug(slug: string): Promise<Blog | null> {
-  // Any slug works while mocking, so /blog/anything renders the page
   if (USE_MOCK_DATA) {
     return { slug, ...MOCK_BLOG };
   }

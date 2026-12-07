@@ -1,20 +1,10 @@
-import { ContactHero } from "@/components/Contactpage/contact-hero";
-import { FaqHero } from "@/components/Faq/faq-hero";
+import { ContactHeroSection } from "@/components/Contactpage/contact-hero";
 import type { ContactPage } from "@/lib/api/contact";
-import type { FaqPage } from "@/lib/api/faq";
 
 interface ContactTemplateProps {
-  contact: ContactPage;
-  faq: FaqPage | null;
+  contact: ContactPage | null;
 }
 
-export default async function ContactTemplate({
-  contact,
-  faq,
-}: ContactTemplateProps) {
-  return (
-    <>
-      <ContactHero hero={contact.hero} />
-    </>
-  );
+export default function ContactTemplate({ contact }: ContactTemplateProps) {
+  return <ContactHeroSection hero={contact?.hero} />;
 }

@@ -5,7 +5,7 @@ import type { HomepageHero } from "@/lib/api/homepage";
 import { LettersSlideUp } from "@/components/ui/letters-slide-up";
 
 
-import BannerVideo from "@/modules/shared/homepage/banner-video";
+import BannerVideo from "@/modules/shared/components/homepage/banner-video";
 
 const FALLBACK_IMAGE = "/images/banner.jpg";
 const FALLBACK_VIDEO = "/images/hero-bg.mp4";
@@ -39,7 +39,6 @@ const FALLBACK_HERO: HomepageHero = {
 };
 
 interface BannerSectionProps {
-  /** Resolved to absolute URLs by the caller before passing down. */
   hero?: HomepageHero;
 }
 

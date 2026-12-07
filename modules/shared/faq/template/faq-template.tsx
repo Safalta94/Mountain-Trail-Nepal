@@ -1,15 +1,10 @@
-import { FaqHero } from "@/components/Faq/faq-hero";
+import { FaqHeroSection } from "@/components/Faq/faq-hero";
 import type { FaqPage } from "@/lib/api/faq";
 
 interface FaqTemplateProps {
-  faq: FaqPage;
+  faq: FaqPage | null;
 }
 
-export default async function FaqTemplate({ faq }: FaqTemplateProps) {
-  return (
-    <>
-      <FaqHero title={faq.title} items={faq.items} />
-      {/* Next: <SiteFooter /> if it isn't in the layout */}
-    </>
-  );
+export default function FaqTemplate({ faq }: FaqTemplateProps) {
+  return <FaqHeroSection faq={faq ?? undefined} />;
 }

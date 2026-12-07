@@ -1,5 +1,6 @@
 import type { ButtonHTMLAttributes, ComponentProps, ReactNode } from "react";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 type ButtonVariant = "primary" | "secondary" | "outline" | "glass";
 
@@ -20,33 +21,22 @@ type LinkButtonProps = ButtonStyleProps &
 
 type ButtonProps = NativeButtonProps | LinkButtonProps;
 
+const baseClasses =
+  "btn-fx group/button relative isolate inline-flex shrink-0 cursor-pointer select-none items-center justify-center overflow-hidden whitespace-nowrap rounded-full px-5 py-4 font-primary text-base font-medium leading-4 tracking-[-0.32px] antialiased outline-none transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 active:translate-y-px disabled:pointer-events-none disabled:opacity-50";
+
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary text-white gap-[10px] hover:bg-[#FF8A1F] focus-visible:outline-primary",
-
+    "bg-primary text-white gap-2.5 hover:bg-[#FF8A1F] focus-visible:outline-primary",
   secondary:
-  "bg-[#02458B] text-white gap-[10px] hover:bg-[#1A66B8] focus-visible:outline-[#02458B]",
-
+    "bg-[#02458B] text-white gap-2.5 hover:bg-[#1A66B8] focus-visible:outline-[#02458B]",
   outline:
     "border border-white/30 text-white gap-2 hover:border-white/60 hover:bg-white/[0.08] focus-visible:outline-white",
-
   glass:
     "bg-white/[0.16] text-white gap-2 hover:bg-white/[0.26] focus-visible:outline-white",
 };
 
 function isLinkButton(props: ButtonProps): props is LinkButtonProps {
   return "href" in props && props.href !== undefined;
-}
-
-function getButtonClassName(variant: ButtonVariant, className: string) {
-  return `btn-fx group/button relative isolate overflow-hidden inline-flex p-[16px] shrink-0 select-none items-center justify-center
-    cursor-pointer rounded-[55px] px-5
-    font-primary text-base font-medium leading-4 tracking-[-0.32px] antialiased whitespace-nowrap
-    outline-none focus-visible:outline-2 focus-visible:outline-offset-2
-    active:translate-y-px
-    transition-colors duration-300
-    disabled:pointer-events-none disabled:opacity-50
-    ${variantClasses[variant]} ${className}`.replace(/\s+/g, " ");
 }
 
 function ArrowSvg() {
@@ -67,18 +57,26 @@ function ArrowSvg() {
   );
 }
 
-function ArrowIcon() {
+function ButtonContent({
+  children,
+  hideIcon,
+}: Pick<ButtonStyleProps, "children" | "hideIcon">) {
   return (
-    <span aria-hidden="true" className="btn-arrow">
-      <ArrowSvg />
-      <ArrowSvg />
-    </span>
+    <>
+      {children}
+      {!hideIcon && (
+        <span aria-hidden="true" className="btn-arrow">
+          <ArrowSvg />
+          <ArrowSvg />
+        </span>
+      )}
+    </>
   );
 }
 
 function LinkButton({
   children,
-  className = "",
+  className,
   variant = "primary",
   hideIcon = false,
   ...props
@@ -86,18 +84,17 @@ function LinkButton({
   return (
     <Link
       data-slot="button"
-      className={getButtonClassName(variant, className)}
+      className={cn(baseClasses, variantClasses[variant], className)}
       {...props}
     >
-      {children}
-      {!hideIcon && <ArrowIcon />}
+      <ButtonContent hideIcon={hideIcon}>{children}</ButtonContent>
     </Link>
   );
 }
 
 function NativeButton({
   children,
-  className = "",
+  className,
   type = "button",
   variant = "primary",
   hideIcon = false,
@@ -106,20 +103,19 @@ function NativeButton({
   return (
     <button
       data-slot="button"
-      className={getButtonClassName(variant, className)}
+      className={cn(baseClasses, variantClasses[variant], className)}
       type={type}
       {...props}
     >
-      {children}
-      {!hideIcon && <ArrowIcon />}
+      <ButtonContent hideIcon={hideIcon}>{children}</ButtonContent>
     </button>
   );
 }
 
 export function Button(props: ButtonProps) {
-  if (isLinkButton(props)) {
-    return <LinkButton {...props} />;
-  }
-
-  return <NativeButton {...props} />;
+  return isLinkButton(props) ? (
+    <LinkButton {...props} />
+  ) : (
+    <NativeButton {...props} />
+  );
 }

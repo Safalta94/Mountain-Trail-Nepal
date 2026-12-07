@@ -27,7 +27,6 @@ const FALLBACK_DETAIL: ItineraryDetail = {
   ],
 };
 
-// Export the map from Figma at 2x (1500 x 1074) and save it here.
 const MAP_IMAGE = {
   src: "/images/itinerary/map.jpg",
   alt: "Illustrated route map of the 4-Day Authentic Nepal Wellness & Nature Experience, from Kathmandu through Gola Bhanjyang, Gandaki River and Jyamrung Danda",

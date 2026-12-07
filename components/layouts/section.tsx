@@ -32,7 +32,6 @@ type SectionHeadingProps = {
   as?: "h1" | "h2";
   className?: string;
   textClassName?: string;
-  eyebrowClassName?: string;
   titleClassName?: string;
   descriptionClassName?: string;
   inlineTitle?: boolean;
@@ -51,7 +50,6 @@ export function SectionHeading({
   as = "h2",
   className,
   textClassName,
-  eyebrowClassName,
   titleClassName,
   descriptionClassName,
   inlineTitle = false,
@@ -72,7 +70,6 @@ export function SectionHeading({
             className={cn(
               "text-trim mb-3 block font-primary text-[10px] font-semibold uppercase leading-5 tracking-[1.5px] text-body md:mb-5 md:text-[11px] md:leading-7 md:tracking-[2px]",
               textClassName,
-              eyebrowClassName,
             )}
           >
             {eyebrow}
@@ -85,7 +82,6 @@ export function SectionHeading({
         className={cn(
           "font-secondary font-normal text-heading [&_*]:leading-[inherit]",
           headingSizes[as],
-          !inlineTitle && "[&>span]:!block",
           textClassName,
           titleClassName,
         )}
@@ -102,7 +98,7 @@ export function SectionHeading({
         <Reveal delay={250}>
           <p
             className={cn(
-              "mt-3 font-primary text-sm leading-[22px] tracking-normal text-body md:mt-5 md:text-base md:leading-6",
+              "mt-3 font-primary text-sm leading-[22px] text-body md:mt-5 md:text-base md:leading-6",
               textClassName,
               descriptionClassName,
             )}

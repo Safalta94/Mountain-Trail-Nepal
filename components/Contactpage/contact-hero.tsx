@@ -1,165 +1,99 @@
-"use client";
-
-import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import { Reveal } from "@/components/ui/reveal";
-import type {
-  ContactFormField,
-  ContactHero as ContactHeroData,
-} from "@/lib/api/contact";
+import type { ContactHero } from "@/lib/api/contact";
+import { ContactForm } from "@/modules/shared/components/contact-us/contact-form";
 
-function ArrowRight() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      <path
-        d="M2 8h12m0 0L9 3m5 5-5 5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+const FALLBACK_HERO: ContactHero = {
+  eyebrow: "Let's connect",
+  title: ["Your journey starts", "with a conversation"],
+  details: [
+    {
+      type: "email",
+      label: "Email Us",
+      value: "supportmountaintrail@gmail.com",
+      href: "mailto:supportmountaintrail@gmail.com",
+    },
+    {
+      type: "phone",
+      label: "Call Us",
+      value: "+977-1234567890",
+      href: "tel:+9771234567890",
+    },
+    {
+      type: "location",
+      label: "Our Location",
+      value: "Buddhanagar, Kathmandu",
+    },
+  ],
+  form: {
+    title: "Tell Us What You're Planning",
+    fields: [
+      {
+        name: "name",
+        label: "Full Name (required)",
+        type: "text",
+        placeholder: "Enter full name",
+        required: true,
+      },
+      {
+        name: "email",
+        label: "Email Address (required)",
+        type: "email",
+        placeholder: "Enter your email",
+        required: true,
+        half: true,
+      },
+      {
+        name: "phone",
+        label: "Phone Number (optional)",
+        type: "tel",
+        placeholder: "Enter your phone number",
+        half: true,
+      },
+      {
+        name: "interest",
+        label: "What Are You Interested In? (required)",
+        type: "select",
+        required: true,
+        options: [
+          { label: "Wellness Retreats", value: "wellness-retreats" },
+          { label: "Yoga Retreats", value: "yoga-retreats" },
+          { label: "Day Hikes", value: "day-hikes" },
+          { label: "Weekend Retreats", value: "weekend-retreats" },
+        ],
+      },
+      {
+        name: "date",
+        label: "Preferred Travel Date (optional)",
+        type: "date",
+      },
+      {
+        name: "message",
+        label: "Your Message (required)",
+        type: "textarea",
+        placeholder: "Tell us about your plans, questions, or preferences…",
+        required: true,
+      },
+    ],
+    submit_label: "Prepare My Enquiry",
+    note: "We typically respond within 1-2 business days.",
+    success_message: "Thank you! We'll be in touch within 1-2 business days.",
+  },
+};
+
+interface ContactHeroSectionProps {
+  hero?: ContactHero;
 }
 
-function Clock() {
-  return (
-    <svg
-      width="12"
-      height="12"
-      viewBox="0 0 12 12"
-      fill="none"
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      <circle cx="6" cy="6" r="5.25" stroke="currentColor" strokeWidth="1" />
-      <path
-        d="M6 3v3.2l2 1.2"
-        stroke="currentColor"
-        strokeWidth="1"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function Triangle() {
-  return (
-    <svg
-      aria-hidden="true"
-      width="10"
-      height="6"
-      viewBox="0 0 10 6"
-      fill="currentColor"
-      className="contact-form__caret"
-    >
-      <path d="M0 0h10L5 6z" />
-    </svg>
-  );
-}
-
-function Field({ field }: { field: ContactFormField }) {
-  const id = `contact-${field.name}`;
-  const cls = "contact-form__control";
-
-  return (
-    <div
-      className={`contact-form__field ${
-        field.half ? "contact-form__field--half" : ""
-      }`}
-    >
-      <label htmlFor={id} className="contact-form__label">
-        {field.label}
-      </label>
-
-      {field.type === "textarea" ? (
-        <textarea
-          id={id}
-          name={field.name}
-          required={field.required}
-          placeholder={field.placeholder}
-          className={`${cls} contact-form__textarea`}
-        />
-      ) : field.type === "select" ? (
-        <div className="contact-form__select">
-          <select
-            id={id}
-            name={field.name}
-            required={field.required}
-            defaultValue={field.options?.[0]?.value}
-            className={cls}
-          >
-            {field.options?.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-          <Triangle />
-        </div>
-      ) : field.type === "date" ? (
-        <div className="contact-form__select">
-          <Image
-            src="/images/contact/calendar.svg"
-            alt=""
-            aria-hidden="true"
-            width={20}
-            height={20}
-            className="contact-form__date-icon"
-          />
-          <input
-            id={id}
-            name={field.name}
-            type="date"
-            required={field.required}
-            className={`${cls} contact-form__date`}
-          />
-          <Triangle />
-        </div>
-      ) : (
-        <input
-          id={id}
-          name={field.name}
-          type={field.type}
-          required={field.required}
-          placeholder={field.placeholder}
-          className={cls}
-        />
-      )}
-    </div>
-  );
-}
-
-interface ContactHeroProps {
-  hero: ContactHeroData;
-}
-
-export function ContactHero({ hero }: ContactHeroProps) {
-  const [sent, setSent] = useState(false);
-  const lines = Array.isArray(hero.title) ? hero.title : [hero.title];
-
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    // TODO: POST new FormData(e.currentTarget) to the enquiry endpoint
-    setSent(true);
-    e.currentTarget.reset();
-  }
-
+export function ContactHeroSection({
+  hero = FALLBACK_HERO,
+}: ContactHeroSectionProps) {
   return (
     <section id="contact" className="contact-hero__section">
-      <div className="contact-hero__pattern">
+      <div className="contact-hero__pattern" aria-hidden="true">
         <Image
           src="/images/services/hero-pattern.svg"
           alt=""
-          aria-hidden="true"
           width={342}
           height={342}
         />
@@ -171,7 +105,7 @@ export function ContactHero({ hero }: ContactHeroProps) {
             <Reveal className="contact-hero__intro">
               <p className="contact-hero__eyebrow">{hero.eyebrow}</p>
               <h1 className="contact-hero__title">
-                {lines.map((line) => (
+                {hero.title.map((line) => (
                   <span key={line}>{line}</span>
                 ))}
               </h1>
@@ -185,18 +119,13 @@ export function ContactHero({ hero }: ContactHeroProps) {
                       <Image
                         src={`/images/contact/${d.type}.svg`}
                         alt=""
-                        aria-hidden="true"
                         width={20}
                         height={20}
                         className="contact-hero__icon"
                       />
                       <span className="contact-hero__detail-text">
-                        <span className="contact-hero__detail-label">
-                          {d.label}
-                        </span>
-                        <span className="contact-hero__detail-value">
-                          {d.value}
-                        </span>
+                        <span className="contact-hero__detail-label">{d.label}</span>
+                        <span className="contact-hero__detail-value">{d.value}</span>
                       </span>
                     </>
                   );
@@ -218,33 +147,7 @@ export function ContactHero({ hero }: ContactHeroProps) {
           </div>
 
           <Reveal className="contact-form__card" delay={150}>
-            <h2 className="contact-form__title">{hero.form.title}</h2>
-
-            <form className="contact-form" onSubmit={handleSubmit}>
-              <div className="contact-form__grid">
-                {hero.form.fields.map((field) => (
-                  <Field key={field.name} field={field} />
-                ))}
-              </div>
-
-              <div className="contact-form__footer">
-                <button type="submit" className="contact-form__submit">
-                  <span>{hero.form.submit_label}</span>
-                  <ArrowRight />
-                </button>
-
-                <p className="contact-form__note" role="status">
-                  {sent ? (
-                    hero.form.success_message
-                  ) : (
-                    <>
-                      <Clock />
-                      <span>{hero.form.note}</span>
-                    </>
-                  )}
-                </p>
-              </div>
-            </form>
+            <ContactForm form={hero.form} />
           </Reveal>
         </div>
       </div>

@@ -24,7 +24,7 @@ export default async function ServiceDetailTemplate({
       <ServiceActivitiesSection activities={service.activities} />
       <ServiceGuidesSection guides={service.guides} />
       <TestimonialsSection
-        testimonials={service.testimonials ?? homepage?.testimonials}
+        testimonials={service.testimonials ?? homepage?.testimonials} className="md:pt-0!"
       />
     </>
   );

@@ -10,7 +10,7 @@ import { ServiceGuidesSection } from "@/components/Single-Service/service-guides
    
 
 interface AboutTemplateProps {
-  about?: AboutPage;
+  about?: AboutPage | null;
 }
 
 export default function AboutTemplate({ about }: AboutTemplateProps) {
@@ -20,7 +20,7 @@ export default function AboutTemplate({ about }: AboutTemplateProps) {
       <AboutIntroSection intro={about?.intro} />
       <AboutStorySection story={about?.story} />
       <AboutPhilosophySection philosophy={about?.philosophy} />
-      <AboutMissionVisionSection missionVision={about?.missionVision} />
+      <AboutMissionVisionSection missionVision={about?.mission_vision} />
       <ServiceGuidesSection
         guides={about?.guides}
       />

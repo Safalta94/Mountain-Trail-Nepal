@@ -3,8 +3,7 @@ import { API_ENDPOINTS } from "./endpoints";
 export type HomepageCta = {
   label: string;
   href: string;
-}; 
-
+};
 
 export type HomepageTrustItem = {
   title: string;
@@ -30,7 +29,6 @@ export type HomepageFeatures = {
   }[];
 };
 
-
 export type HomepageExperiences = {
   eyebrow: string;
   title: string[];
@@ -45,7 +43,6 @@ export type HomepageExperiences = {
   }[];
   cta: HomepageCta;
 };
-
 
 export type HomepageJourneys = {
   eyebrow: string;
@@ -113,22 +110,15 @@ export type HomepageBlogs = {
   cta: HomepageCta;
 };
 
-export type HomepageFooterLink = {
-  label: string;
-  href: string;
-  featured?: boolean;
-};
-
 export type HomepageData = {
   hero: HomepageHero;
   features?: HomepageFeatures;
   experiences?: HomepageExperiences;
   journeys?: HomepageJourneys;
   why_travel?: HomepageWhyTravel;
-  localFavorites?: HomepageLocalFavorites;
+  local_favorites?: HomepageLocalFavorites;
   testimonials?: HomepageTestimonials;
   blogs?: HomepageBlogs;
-
 };
 
 const USE_MOCK_DATA = true;

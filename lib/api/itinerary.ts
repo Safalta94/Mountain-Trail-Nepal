@@ -1,13 +1,9 @@
 import { API_ENDPOINTS } from "./endpoints";
-import type { HomepageJourneys } from "./homepage";
-
-export type ItineraryCta = {
-  label: string;
-  href: string;
-};
+import type { FaqItem } from "./faq";
+import type { HomepageCta, HomepageJourneys } from "./homepage";
 
 export type ItineraryHero = {
-  back: ItineraryCta;
+  back: HomepageCta;
   eyebrow: string;
   title: string | string[];
   description: string;
@@ -51,8 +47,8 @@ export type ItineraryBooking = {
   totalLabel: string;
   totalNote: string;
   currency: string;
-  reserve: ItineraryCta;
-  inquire: ItineraryCta;
+  reserve: HomepageCta;
+  inquire: HomepageCta;
   whyTitle: string;
   whyItems: {
     label: string;
@@ -108,11 +104,6 @@ export type ItineraryAdditionalInfo = {
   tips: string[];
 };
 
-export type ItineraryFaq = {
-  question: string;
-  answer: string;
-};
-
 export type ItineraryRelated = HomepageJourneys;
 
 export type Itinerary = {
@@ -127,14 +118,12 @@ export type Itinerary = {
   packing?: ItineraryPacking;
   booking?: ItineraryBooking;
   additionalInfo?: ItineraryAdditionalInfo;
-  faqs?: ItineraryFaq[];
+  faqs?: FaqItem[];
   related?: ItineraryRelated;
 };
 
 const USE_MOCK_DATA = true;
 
-// Only real trips live here. The category pages (day hikes, yoga, etc.)
-// are services and live in lib/api/service.ts.
 const MOCK_ITINERARIES: Itinerary[] = [
   {
     slug: "yoga-meditation-retreat-ghandruk",
