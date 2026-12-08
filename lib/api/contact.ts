@@ -1,4 +1,6 @@
 import { API_ENDPOINTS } from "./endpoints";
+import type { FaqPage } from "./faq";
+
 
 export type ContactDetail = {
   type: "email" | "phone" | "location";
@@ -38,9 +40,15 @@ export type ContactMap = {
   map_title: string;
 };
 
+export type FaqItem = {
+  question: string;
+  answer: string;
+};
+
 export type ContactPage = {
   hero?: ContactHero;
   map?: ContactMap;
+  faq?: FaqPage;
 };
 
 const USE_MOCK_DATA = true;

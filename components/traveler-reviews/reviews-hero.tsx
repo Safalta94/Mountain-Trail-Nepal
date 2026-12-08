@@ -14,7 +14,7 @@ const FALLBACK_HERO: TravelerReviewsHero = {
   description:
     "Discover the experiences, memories, and special moments shared by travelers who explored Nepal with Mountain Trail.",
   cta: { label: "Explore Our Experiences", href: "/#experiences" },
-  image: "/images/reviews/hero.jpg",
+  image: "/images/blog/blog-hero.jpg",
   image_alt: "Traveler hiking through a pine forest in Nepal",
   stats: [
     {

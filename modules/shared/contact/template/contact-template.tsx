@@ -1,4 +1,6 @@
 import { ContactHeroSection } from "@/components/Contactpage/contact-hero";
+import { ContactLocationSection } from "@/components/Contactpage/contact-location";
+import { FaqHeroSection } from "@/components/Contactpage/faq-hero";
 import type { ContactPage } from "@/lib/api/contact";
 
 interface ContactTemplateProps {
@@ -6,5 +8,12 @@ interface ContactTemplateProps {
 }
 
 export default function ContactTemplate({ contact }: ContactTemplateProps) {
-  return <ContactHeroSection hero={contact?.hero} />;
+  return (
+    <>
+      <ContactHeroSection hero={contact?.hero} />
+      <ContactLocationSection map={contact?.map} />
+      <FaqHeroSection faq={contact?.faq} />
+
+    </>
+  );
 }

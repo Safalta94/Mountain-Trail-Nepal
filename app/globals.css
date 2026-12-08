@@ -2688,22 +2688,6 @@ html {
   @apply flex w-full flex-col gap-10 lg:max-w-[600px] lg:gap-20;
 }
 
-.contact-hero__intro {
-  @apply flex flex-col gap-4 md:gap-7;
-}
-
-.contact-hero__eyebrow {
-  @apply font-primary text-trim text-[11px] font-semibold uppercase leading-7 tracking-[2px] text-body;
-}
-
-.contact-hero__title {
-  @apply font-secondary text-[40px] font-normal leading-[46px] tracking-[-1px] text-heading md:text-[56px] md:leading-[62px];
-}
-
-.contact-hero__title span {
-  @apply block;
-}
-
 .contact-hero__list {
   @apply flex w-fit max-w-full flex-col;
 }
@@ -2853,10 +2837,48 @@ a.contact-hero__detail {
   }
 }
 
+/* Location Section */
+
+.location__section {
+  @apply relative overflow-hidden;
+}
+
+.location__pattern {
+  @apply pointer-events-none absolute z-0 hidden select-none min-[1700px]:block;
+}
+
+.location__pattern img {
+  @apply size-full;
+}
+
+.location__pattern--dots {
+  @apply right-0 top-0 size-[433px] opacity-20;
+}
+
+.location__pattern--pin {
+  @apply left-0 top-[420px] h-[565px] w-[568px] opacity-30;
+}
+
+.location__inner {
+  @apply relative z-10;
+}
+
+.location__map {
+  @apply w-full border border-black/10 bg-[#EDEDEF] p-3 md:p-6;
+}
+
+.location__map-frame {
+  @apply relative aspect-[4/3] w-full outline-[5px] outline-white md:aspect-[1310/653];
+}
+
+.location__map-frame iframe {
+  @apply absolute inset-0 size-full border-0;
+}
+
 /* About: shared eyebrow */
 
 .about-intro__section > .container {
-  @apply pb-0 md:pt-20;
+  @apply pb-20 md:pt-20;
 }
 
 .about-eyebrow {
@@ -3056,7 +3078,7 @@ a.contact-hero__detail {
 }
 
 .reviews-hero__stat {
-  @apply flex min-w-0 flex-1 flex-col gap-4 rounded-lg border border-white/[0.31] bg-white/[0.22] p-4 backdrop-blur-[30px] sm:gap-5 sm:p-5;
+  @apply flex min-w-0 flex-col gap-4 rounded-lg border border-white/[0.31] bg-white/[0.22] p-4 backdrop-blur-[30px] sm:gap-5 sm:p-5;
 }
 
 .reviews-hero__stat-value {
@@ -3072,12 +3094,150 @@ a.contact-hero__detail {
 }
 
 .reviews-hero__stat-caption {
-  @apply font-primary text-trim text-xs font-semibold uppercase leading-4 tracking-[0.3px] text-white;
+  @apply font-primary text-trim text-xs uppercase leading-4 tracking-[0.3px] text-white;
 }
 
-/* Inline video (mp4 or YouTube embed) covers the image */
 .reviews-hero__video {
   @apply absolute inset-0 z-20 size-full border-0 bg-black object-cover;
+}
+
+/* Responsible Tourism Values Section */
+
+.values__section {
+  @apply bg-[#F7F7F8];
+}
+
+.values__grid {
+  @apply grid w-full grid-cols-1 gap-8 md:grid-cols-2 md:gap-x-6 md:gap-y-10 lg:grid-cols-3;
+}
+
+.values__card {
+  @apply flex h-full flex-col gap-5;
+}
+
+.values__media {
+  @apply relative aspect-[437/283] w-full overflow-hidden rounded-br-[28px] lg:rounded-br-[40px];
+}
+
+.values__media img {
+  @apply object-cover;
+}
+
+.values__text {
+  @apply flex flex-col gap-5;
+}
+
+.values__text h3 {
+  @apply font-primary text-trim text-lg font-normal leading-6 tracking-[-0.32px] text-heading lg:text-xl;
+}
+
+.values__text p {
+  @apply font-primary text-trim text-base font-normal leading-6 text-body;
+}
+
+/* Responsible Tourism Planet Section */
+
+.planet__inner {
+  @apply mx-auto flex w-full max-w-[1252px] flex-col gap-6 md:gap-8 lg:flex-row lg:items-center lg:gap-10 xl:gap-[52px];
+}
+
+.planet__image {
+  @apply relative aspect-[600/463] w-full overflow-hidden rounded-br-[28px] lg:min-w-0 lg:max-w-[600px] lg:flex-1 lg:rounded-br-[40px];
+}
+
+.planet__image img {
+  @apply object-cover;
+}
+
+.planet__text {
+  @apply flex w-full min-w-0 flex-col gap-8 lg:max-w-[600px] lg:flex-1 lg:gap-10;
+}
+
+.planet__list {
+  @apply flex flex-col gap-[10px];
+}
+
+.planet__list li {
+  @apply flex items-start gap-2;
+}
+
+.planet__icon {
+  @apply mt-[3.5px] size-[15px] shrink-0;
+}
+
+.planet__list li span {
+  @apply font-primary text-base font-normal leading-[22px] text-body;
+}
+
+/* Responsible Tourism Traveler Section */
+
+.traveler__section,
+.traveler__section > .container {
+  padding-top: 0 !important;
+}
+
+.traveler__inner {
+  @apply mx-auto flex w-full max-w-[1360px] flex-col gap-8 lg:flex-row lg:items-start lg:justify-between lg:gap-10 xl:gap-[155px];
+}
+
+.traveler__left {
+  @apply flex w-full min-w-0 flex-col gap-8 lg:max-w-[600px] lg:flex-1 lg:gap-[52px];
+}
+
+.traveler__image {
+  @apply relative aspect-[600/463] w-full overflow-hidden rounded-br-[28px] lg:rounded-br-[40px];
+}
+
+.traveler__image img {
+  @apply object-cover;
+}
+
+.traveler__card {
+  @apply flex w-full min-w-0 flex-col gap-8 rounded-lg bg-[#02458B] p-5 sm:p-[30px] lg:max-w-[605px] lg:flex-1 lg:gap-12;
+}
+
+.traveler__group {
+  @apply flex flex-col gap-8 lg:gap-10;
+}
+
+.traveler__group-head {
+  @apply flex items-center gap-3;
+}
+
+.traveler__group-head img {
+  @apply size-8 shrink-0;
+}
+
+.traveler__group-head h3 {
+  @apply font-secondary text-[28px] font-normal leading-9 text-white;
+}
+
+.traveler__list {
+  @apply flex flex-col gap-8;
+}
+
+.traveler__item {
+  @apply flex flex-col gap-3 lg:gap-5;
+}
+
+.traveler__item-head {
+  @apply flex items-start gap-2;
+}
+
+.traveler__dot {
+  @apply mt-[8.5px] size-[7px] shrink-0 rounded-full bg-white;
+}
+
+.traveler__item-title {
+  @apply font-primary text-lg font-normal leading-6 tracking-[-0.32px] text-white lg:text-xl;
+}
+
+.traveler__item-text {
+  @apply pl-[15px] font-primary text-base font-normal leading-6 text-white/80;
+}
+
+.traveler__divider {
+  @apply m-0 h-px w-full border-0 bg-white/10;
 }
 
 /* Site Footer */

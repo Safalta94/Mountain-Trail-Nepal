@@ -13,4 +13,5 @@ export const API_ENDPOINTS = {
     `${API_BASE_URL}/blog/${encodeURIComponent(slug)}`,
   faq: `${API_BASE_URL}/faq`,
   contact: `${API_BASE_URL}/contact`,
+  responsibleTourism: `${API_BASE_URL}/responsible-tourism`,
 } as const;

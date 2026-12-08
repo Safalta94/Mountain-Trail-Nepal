@@ -2,10 +2,8 @@ export type TravelerReviewsHero = {
   title: string[];
   description: string;
   cta: { label: string; href: string };
-  /** Image, or the poster when a video is set */
   image: string;
   image_alt: string;
-  /** Optional: mp4 url or YouTube link. When set, the play button shows. */
   video?: string;
   stats: { value: string; label: string; caption: string }[];
 };
@@ -33,7 +31,7 @@ const mockReviews: TravelerReview[] = Array.from({ length: 6 }, (_, i) => ({
   quote: REVIEW_QUOTE,
   name: "Daniel Wilson",
   location: "United Kingdom · Yoga & Wellness Retreat",
-  avatar: `/images/reviews/avatar-${(i % 3) + 1}.jpg`,
+avatar: `/images/testimonials/avatar-${(i % 3) + 1}.jpg`,
 }));
 
 const mockTravelerReviews: TravelerReviewsPage = {
@@ -42,7 +40,7 @@ const mockTravelerReviews: TravelerReviewsPage = {
     description:
       "Discover the experiences, memories, and special moments shared by travelers who explored Nepal with Mountain Trail.",
     cta: { label: "Explore Our Experiences", href: "/#experiences" },
-    image: "/images/reviews/hero.jpg",
+    image: "/images/blog/blog-hero.jpg",
     image_alt: "Traveler hiking through a pine forest in Nepal",
     // video: "https://www.youtube.com/watch?v=XXXXXXXXXXX",
     video: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",

@@ -51,6 +51,8 @@ const FALLBACK_TESTIMONIALS: HomepageTestimonials = {
   ],
 };
 
+type Testimonial = HomepageTestimonials["items"][number];
+
 function ArrowIcon({ direction }: { direction: "left" | "right" }) {
   return (
     <svg
@@ -95,14 +97,61 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
+function TestimonialCard({ item }: { item: Testimonial }) {
+  return (
+    <article className="testimonials__card">
+      <div className="testimonials__content">
+        <div className="testimonials__top">
+          <Stars rating={item.rating} />
+          <div className="testimonials__quote-icon">
+            <Image
+              src={QUOTE_ICON}
+              alt="Opening quotation mark"
+              width={15}
+              height={25}
+            />
+            <Image
+              src={QUOTE_ICON}
+              alt="Opening quotation mark"
+              width={15}
+              height={25}
+            />
+          </div>
+        </div>
+        <p className="testimonials__quote">&ldquo;{item.quote}&rdquo;</p>
+      </div>
+
+      <div className="testimonials__divider" aria-hidden="true" />
+
+      <div className="testimonials__author">
+        <div className="testimonials__avatar">
+          <Image
+            src={item.avatar}
+            alt={`Portrait of ${item.name}`}
+            fill
+            sizes="44px"
+          />
+        </div>
+        <div className="testimonials__author-text">
+          <p>{item.name}</p>
+          <p>{item.location}</p>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 interface TestimonialsSectionProps {
   testimonials?: HomepageTestimonials;
   className?: string;
+  /** "carousel" = heading + slider (default). "grid" = no heading, all cards in a 3-column grid. */
+  variant?: "carousel" | "grid";
 }
 
 export function TestimonialsSection({
   testimonials = FALLBACK_TESTIMONIALS,
   className,
+  variant = "carousel",
 }: TestimonialsSectionProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
@@ -125,6 +174,20 @@ export function TestimonialsSection({
     };
   }, [emblaApi, onSelect]);
 
+  if (variant === "grid") {
+    return (
+      <Section id="testimonials" className={className}>
+        <Reveal>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {testimonials.items.map((item, i) => (
+              <TestimonialCard key={`${item.name}-${i}`} item={item} />
+            ))}
+          </div>
+        </Reveal>
+      </Section>
+    );
+  }
+
   return (
     <Section id="testimonials" className={className}>
       <Reveal>
@@ -140,47 +203,7 @@ export function TestimonialsSection({
           <div className="testimonials__track">
             {testimonials.items.map((item, i) => (
               <div key={`${item.name}-${i}`} className="testimonials__slide">
-                <article className="testimonials__card">
-                  <div className="testimonials__content">
-                    <div className="testimonials__top">
-                      <Stars rating={item.rating} />
-                      <div className="testimonials__quote-icon">
-                        <Image
-                          src={QUOTE_ICON}
-                          alt="Opening quotation mark"
-                          width={15}
-                          height={25}
-                        />
-                        <Image
-                          src={QUOTE_ICON}
-                          alt="Opening quotation mark"
-                          width={15}
-                          height={25}
-                        />
-                      </div>
-                    </div>
-                    <p className="testimonials__quote">
-                      &ldquo;{item.quote}&rdquo;
-                    </p>
-                  </div>
-
-                  <div className="testimonials__divider" aria-hidden="true" />
-
-                  <div className="testimonials__author">
-                    <div className="testimonials__avatar">
-                      <Image
-                        src={item.avatar}
-                        alt={`Portrait of ${item.name}`}
-                        fill
-                        sizes="44px"
-                      />
-                    </div>
-                    <div className="testimonials__author-text">
-                      <p>{item.name}</p>
-                      <p>{item.location}</p>
-                    </div>
-                  </div>
-                </article>
+                <TestimonialCard item={item} />
               </div>
             ))}
           </div>

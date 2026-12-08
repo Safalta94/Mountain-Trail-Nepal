@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Section, SectionHeading } from "@/components/layouts/section";
 import { Reveal } from "@/components/ui/reveal";
 import type { ContactHero } from "@/lib/api/contact";
 import { ContactForm } from "@/modules/shared/components/contact-us/contact-form";
@@ -89,7 +90,7 @@ export function ContactHeroSection({
   hero = FALLBACK_HERO,
 }: ContactHeroSectionProps) {
   return (
-    <section id="contact" className="contact-hero__section">
+    <Section id="contact" className="contact-hero__section">
       <div className="contact-hero__pattern" aria-hidden="true">
         <Image
           src="/images/services/hero-pattern.svg"
@@ -99,58 +100,61 @@ export function ContactHeroSection({
         />
       </div>
 
-      <div className="container">
-        <div className="contact-hero__inner">
-          <div className="contact-hero__left">
-            <Reveal className="contact-hero__intro">
-              <p className="contact-hero__eyebrow">{hero.eyebrow}</p>
-              <h1 className="contact-hero__title">
-                {hero.title.map((line) => (
-                  <span key={line}>{line}</span>
-                ))}
-              </h1>
-            </Reveal>
+      <div className="contact-hero__inner">
+        <div className="contact-hero__left">
+          <Reveal>
+            <SectionHeading
+              as="h1"
+              align="left"
+              eyebrow={hero.eyebrow}
+              title={hero.title}
+              className="mb-0 md:mb-0"
+            />
+          </Reveal>
 
-            <Reveal delay={150}>
-              <ul className="contact-hero__list">
-                {hero.details.map((d) => {
-                  const content = (
-                    <>
-                      <Image
-                        src={`/images/contact/${d.type}.svg`}
-                        alt=""
-                        width={20}
-                        height={20}
-                        className="contact-hero__icon"
-                      />
-                      <span className="contact-hero__detail-text">
-                        <span className="contact-hero__detail-label">{d.label}</span>
-                        <span className="contact-hero__detail-value">{d.value}</span>
+          <Reveal delay={150}>
+            <ul className="contact-hero__list">
+              {hero.details.map((d) => {
+                const content = (
+                  <>
+                    <Image
+                      src={`/images/contact/${d.type}.svg`}
+                      alt=""
+                      width={20}
+                      height={20}
+                      className="contact-hero__icon"
+                    />
+                    <span className="contact-hero__detail-text">
+                      <span className="contact-hero__detail-label">
+                        {d.label}
                       </span>
-                    </>
-                  );
+                      <span className="contact-hero__detail-value">
+                        {d.value}
+                      </span>
+                    </span>
+                  </>
+                );
 
-                  return (
-                    <li key={d.type}>
-                      {d.href ? (
-                        <a href={d.href} className="contact-hero__detail">
-                          {content}
-                        </a>
-                      ) : (
-                        <div className="contact-hero__detail">{content}</div>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </Reveal>
-          </div>
-
-          <Reveal className="contact-form__card" delay={150}>
-            <ContactForm form={hero.form} />
+                return (
+                  <li key={d.type}>
+                    {d.href ? (
+                      <a href={d.href} className="contact-hero__detail">
+                        {content}
+                      </a>
+                    ) : (
+                      <div className="contact-hero__detail">{content}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
           </Reveal>
         </div>
+
+        <Reveal className="contact-form__card" delay={150}>
+          <ContactForm form={hero.form} />
+        </Reveal>
       </div>
-    </section>
+    </Section>
   );
 }
