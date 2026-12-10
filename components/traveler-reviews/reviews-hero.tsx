@@ -16,6 +16,7 @@ const FALLBACK_HERO: TravelerReviewsHero = {
   cta: { label: "Explore Our Experiences", href: "/#experiences" },
   image: "/images/blog/blog-hero.jpg",
   image_alt: "Traveler hiking through a pine forest in Nepal",
+  video: "https://www.youtube.com/watch?v=HjogNF4JbYk",
   stats: [
     {
       value: "5.0/5",
