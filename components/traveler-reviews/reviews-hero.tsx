@@ -122,7 +122,7 @@ export function ReviewsHeroSection({
                   >
                     <Image
                       src={PLAY_ICON}
-                      alt=""
+                      alt="Play icon"
                       aria-hidden="true"
                       width={60}
                       height={60}

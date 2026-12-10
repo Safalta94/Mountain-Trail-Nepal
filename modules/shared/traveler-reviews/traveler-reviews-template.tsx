@@ -1,9 +1,9 @@
 import type { TravelerReviewsPage } from "@/lib/api/traveler-reviews";
-import { ReviewsHeroSection } from "@/components/traveler-reviews";
+import { ReviewsHeroSection } from "@/components/traveler-reviews/reviews-hero";
 import { TestimonialsSection } from "@/components/Homepage/testimonials-section";
 
 interface TravelerReviewsTemplateProps {
-  data?: TravelerReviewsPage;
+ data?: TravelerReviewsPage | null;
 }
 
 export default function TravelerReviewsTemplate({

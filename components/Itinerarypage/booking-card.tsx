@@ -118,7 +118,7 @@ export function BookingCard({ data = FALLBACK_BOOKING }: BookingCardProps) {
             >
               <Image
                 src="/images/booking/reserve.svg"
-                alt=""
+                alt="Reserve icon"
                 aria-hidden="true"
                 width={20}
                 height={20}
@@ -134,7 +134,7 @@ export function BookingCard({ data = FALLBACK_BOOKING }: BookingCardProps) {
             >
               <Image
                 src="/images/booking/inquire.svg"
-                alt=""
+                alt="Inquire icon"
                 aria-hidden="true"
                 width={17}
                 height={20}
@@ -153,7 +153,7 @@ export function BookingCard({ data = FALLBACK_BOOKING }: BookingCardProps) {
               <li key={item.label}>
                 <Image
                   src={item.icon}
-                  alt=""
+                  alt={`${item.label} icon`}
                   aria-hidden="true"
                   width={18}
                   height={18}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SectionHeading } from "@/components/layouts/section";
 import { Reveal } from "@/components/ui/reveal";
 import type { ItineraryHero } from "@/lib/api/itinerary";
+import { ItineraryHeroGallery } from "@/modules/shared/components/itinerary/itinerary-hero-gallery"; 
 
 const FALLBACK_HERO: ItineraryHero = {
   back: { label: "Back", href: "/experiences" },
@@ -50,7 +51,7 @@ export function ItineraryHeroSection({
             <Link href={hero.back.href} className="itinerary-hero__back">
               <Image
                 src="/images/itinerary/back.svg"
-                alt=""
+                alt="Back arrow"
                 aria-hidden="true"
                 width={12}
                 height={10}
@@ -75,7 +76,7 @@ export function ItineraryHeroSection({
                 const icon = (
                   <Image
                     src={`/images/itinerary/${name}.svg`}
-                    alt=""
+                    alt={`${label} icon`}
                     aria-hidden="true"
                     width={18}
                     height={16}
@@ -107,27 +108,7 @@ export function ItineraryHeroSection({
           </div>
         </div>
 
-        <div className="itinerary-hero__gallery" data-count={images.length}>
-          {images.map((image, i) => (
-            <Reveal
-              key={image.src}
-              className="itinerary-hero__image"
-              delay={i * 150}
-            >
-              <Image
-                src={image.src}
-                alt={image.alt}
-                fill
-                priority={i === 0}
-                sizes={
-                  i === 0
-                    ? "(min-width: 1024px) 621px, 100vw"
-                    : "(min-width: 1024px) 230px, 50vw"
-                }
-              />
-            </Reveal>
-          ))}
-        </div>
+        <ItineraryHeroGallery images={images} />
       </div>
     </section>
   );

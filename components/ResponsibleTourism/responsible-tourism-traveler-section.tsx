@@ -116,7 +116,7 @@ export function ResponsibleTourismTravelerSection({
                 <div className="traveler__group-head">
                   <Image
                     src={GROUP_ICONS[group.type]}
-                    alt=""
+                    alt={`${group.title} icon`}
                     aria-hidden="true"
                     width={32}
                     height={32}

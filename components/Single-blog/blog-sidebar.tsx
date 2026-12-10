@@ -110,7 +110,7 @@ export function BlogSidebar({ toc, readTime, title }: BlogSidebarProps) {
           >
             <Image
               src="/images/single-blog/link.svg"
-              alt=""
+              alt="Link icon"
               aria-hidden="true"
               width={19}
               height={19}
@@ -128,7 +128,7 @@ export function BlogSidebar({ toc, readTime, title }: BlogSidebarProps) {
             >
               <Image
                 src={s.icon}
-                alt=""
+                alt={`${s.label} icon`}
                 aria-hidden="true"
                 width={19}
                 height={19}

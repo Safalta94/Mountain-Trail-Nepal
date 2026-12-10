@@ -11,7 +11,7 @@ function Caret() {
   return (
     <Image
       src="/images/contact/caret.svg"
-      alt=""
+      alt="Dropdown arrow"
       width={10}
       height={7}
       className="contact-form__caret"
@@ -58,7 +58,7 @@ function FieldControl({ field, id }: { field: ContactFormField; id: string }) {
       <div className="contact-form__select">
         <Image
           src="/images/contact/calendar.svg"
-          alt=""
+          alt="Calendar icon"
           width={20}
           height={20}
           className="contact-form__date-icon"
@@ -137,7 +137,7 @@ export function ContactForm({ form }: { form: ContactHero["form"] }) {
               <>
                 <Image
                   src="/images/contact/clock.svg"
-                  alt=""
+                  alt="Clock icon"
                   width={10}
                   height={10}
                   className="shrink-0"

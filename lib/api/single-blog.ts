@@ -27,19 +27,17 @@ export type BlogContent = {
   sections: BlogSection[];
 };
 
-export type BlogRelatedItem = {
-  title: string;
-  excerpt: string;
-  image: string;
-  category: string;
-  date: string;
-  href: string;
-};
-
 export type BlogRelated = {
   title: string;
   cta: HomepageCta;
-  items: BlogRelatedItem[];
+  items: {
+    title: string;
+    excerpt: string;
+    image: string;
+    category: string;
+    date: string;
+    href: string;
+  }[];
 };
 
 export type Blog = {
@@ -153,6 +151,7 @@ const MOCK_BLOG: Omit<Blog, "slug"> = {
 };
 
 export async function getBlogBySlug(slug: string): Promise<Blog | null> {
+
   if (USE_MOCK_DATA) {
     return { slug, ...MOCK_BLOG };
   }

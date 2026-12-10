@@ -88,7 +88,7 @@ export type HomepageTestimonials = {
   description: string;
   items: {
     quote: string;
-    rating: number; // e.g. 4.5
+    rating: number; 
     name: string;
     location: string;
     avatar: string;

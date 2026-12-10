@@ -93,7 +93,7 @@ export function ServiceGuidesSection({
           >
             <Image
               src={ARROW_ICON}
-              alt=""
+              alt="Arrow Icon"
               aria-hidden="true"
               width={16}
               height={16}
@@ -108,7 +108,7 @@ export function ServiceGuidesSection({
           >
             <Image
               src={ARROW_ICON}
-              alt=""
+              alt="Arrow Icon"
               aria-hidden="true"
               width={16}
               height={16}
@@ -184,7 +184,7 @@ export function ServiceGuidesSection({
                       ) : (
                         <Image
                           src={PLUS_ICON}
-                          alt=""
+                          alt="Plus Icon"
                           aria-hidden="true"
                           width={14}
                           height={14}

@@ -56,7 +56,7 @@ export function ResponsibleTourismPlanetSection({
                 <li key={`${index}-${tip}`}>
                   <Image
                     src={BADGE_ICON}
-                    alt=""
+                    alt="Checkmark badge"
                     aria-hidden="true"
                     width={15}
                     height={15}

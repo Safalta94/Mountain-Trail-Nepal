@@ -27,7 +27,7 @@ export function ResponsibleTourismHeroSection({
       <div className="service-hero__pattern">
         <Image
           src="/images/services/hero-pattern.svg"
-          alt=""
+          alt="Decorative pattern"
           aria-hidden="true"
           width={342}
           height={342}

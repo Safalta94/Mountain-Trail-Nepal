@@ -56,7 +56,7 @@ export function TripFactsSection({
               <div className="trip-facts__icon">
                 <Image
                   src={item.icon}
-                  alt=""
+                  alt={`${item.label} icon`}
                   aria-hidden="true"
                   width={21}
                   height={21}

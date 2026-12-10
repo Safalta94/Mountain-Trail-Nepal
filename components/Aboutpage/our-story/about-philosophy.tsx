@@ -64,7 +64,7 @@ export function AboutPhilosophySection({
                 >
                   <Image
                     src={item.icon}
-                    alt=""
+                    alt={`${item.title} icon`}
                     aria-hidden="true"
                     width={89}
                     height={89}

@@ -124,7 +124,7 @@ export function ServiceTripsSection({
                 <span className="service-trips__badge">
                   <Image
                     src={CLOCK_ICON}
-                    alt=""
+                    alt="Clock icon"
                     aria-hidden="true"
                     width={14}
                     height={14}
@@ -134,7 +134,7 @@ export function ServiceTripsSection({
                 <span className="service-trips__badge">
                   <Image
                     src={item.level_icon}
-                    alt=""
+                    alt="Difficulty icon"
                     aria-hidden="true"
                     width={14}
                     height={14}

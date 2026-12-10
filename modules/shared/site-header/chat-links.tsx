@@ -10,11 +10,13 @@ interface ChatLinksProps {
 
 const ICON = "size-10 lg:size-[47px]";
 
-const STIFFNESS = 110;
-const DAMPING = 17;
+const STIFFNESS = 220;
+const DAMPING = 2 * Math.sqrt(STIFFNESS); // critical damping: fast, no wobble
 const PULL_PX = 8;
-const DELAY_MS = 180;
+const DELAY_MS = 90;
 const ZONE_PX = 34;
+const RETURN_POS = 0.985; // return starts when this close to the swapped spot...
+const RETURN_VEL = 0.35; // ...and nearly at rest, so there's no jerk
 
 const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
 
@@ -39,6 +41,7 @@ export default function ChatLinks({ whatsappHref, viberHref }: ChatLinksProps) {
     let raf = 0;
     let last = 0;
     let inside = false;
+    let playing = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
 
     const gap = () => b.offsetLeft - a.offsetLeft;
@@ -51,10 +54,21 @@ export default function ChatLinks({ whatsappHref, viberHref }: ChatLinksProps) {
     };
 
     const step = (ts: number) => {
-      const dt = Math.min((ts - last) / 1000, 0.032);
+      // fixed sub-steps keep the spring stable even if a frame is slow
+      let dt = Math.min((ts - last) / 1000, 0.05);
       last = ts;
-      v += (STIFFNESS * (target - x) - DAMPING * v) * dt;
-      x += v * dt;
+      while (dt > 0) {
+        const h = Math.min(dt, 1 / 240);
+        v += (STIFFNESS * (target - x) - DAMPING * v) * h;
+        x += v * h;
+        dt -= h;
+      }
+
+      // swap is nearly done and nearly at rest → flow straight into the return
+      if (playing && target === 1 && x >= RETURN_POS && Math.abs(v) < RETURN_VEL) {
+        playing = false;
+        target = 0;
+      }
 
       const settled = Math.abs(v) < 0.0005 && Math.abs(target - x) < 0.0005;
       if (settled) {
@@ -74,6 +88,7 @@ export default function ChatLinks({ whatsappHref, viberHref }: ChatLinksProps) {
 
     const leave = () => {
       inside = false;
+      playing = false;
       clearTimeout(timer);
       go(0);
     };
@@ -90,13 +105,18 @@ export default function ChatLinks({ whatsappHref, viberHref }: ChatLinksProps) {
       if (dist === 0) {
         if (!inside) {
           inside = true;
-          timer = setTimeout(() => go(1), DELAY_MS);
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            playing = true;
+            go(1);
+          }, DELAY_MS);
         }
         return;
       }
 
       if (inside) {
         inside = false;
+        playing = false;
         clearTimeout(timer);
       }
       if (dist > ZONE_PX && target === 0) return;
@@ -134,7 +154,7 @@ export default function ChatLinks({ whatsappHref, viberHref }: ChatLinksProps) {
 
       {viberHref && (
         <a ref={vbRef} href={viberHref} aria-label="Chat on Viber" className="-ml-[9px] shrink-0">
-          <Image src="/images/viber.svg" alt="whatsapp-icon" width={47} height={47} className={ICON} />
+          <Image src="/images/viber.svg" alt="viber-icon" width={47} height={47} className={ICON} />
         </a>
       )}
     </div>

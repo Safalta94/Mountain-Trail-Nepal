@@ -45,7 +45,7 @@ export function FaqHeroSection({ faq = FALLBACK_FAQ }: FaqHeroSectionProps) {
       <div className="faq-page__pattern" aria-hidden="true">
         <Image
           src="/images/services/hero-pattern.svg"
-          alt=""
+          alt="hero-pattern"
           width={342}
           height={342}
         />

@@ -94,7 +94,7 @@ export function ContactHeroSection({
       <div className="contact-hero__pattern" aria-hidden="true">
         <Image
           src="/images/services/hero-pattern.svg"
-          alt=""
+          alt="hero-pattern"
           width={342}
           height={342}
         />
@@ -119,7 +119,7 @@ export function ContactHeroSection({
                   <>
                     <Image
                       src={`/images/contact/${d.type}.svg`}
-                      alt=""
+                      alt={`${d.label} icon`}
                       width={20}
                       height={20}
                       className="contact-hero__icon"

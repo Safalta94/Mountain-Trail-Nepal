@@ -85,13 +85,13 @@ export function SingleBlogContent({ title, content }: SingleBlogContentProps) {
                         <span className="blog-content__quote-icon" aria-hidden="true">
                         <Image
                             src="/images/single-blog/quote.svg"
-                            alt=""
+                            alt="Opening quotation mark"
                             width={15}
                             height={25}
                         />
                         <Image
                             src="/images/single-blog/quote.svg"
-                            alt=""
+                            alt="Opening quotation mark"
                             width={15}
                             height={25}
                         />

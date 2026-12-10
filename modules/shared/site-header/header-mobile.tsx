@@ -23,11 +23,10 @@ export default function HeaderMobile({ items, logo, chat }: HeaderProps) {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
     };
-    // close if the viewport grows into the desktop layout
+
     const mq = window.matchMedia("(min-width: 1024px)");
     const onChange = () => mq.matches && close();
 
-    // lock page scroll while the overlay is open
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKeyDown);
     mq.addEventListener("change", onChange);
@@ -48,9 +47,8 @@ export default function HeaderMobile({ items, logo, chat }: HeaderProps) {
 
   return (
     <div className="w-full lg:hidden">
-      {/* Top bar – sits above the overlay so logo + toggle never move */}
       <div
-        className={`relative z-20 border-b bg-white transition-colors overflow-hiddenduration-300 ${
+        className={`relative z-20 border-b bg-white transition-colors overflow-hidden duration-300 ${
           open ? "border-black/10" : "border-transparent"
         }`}
       >
@@ -154,9 +152,9 @@ export default function HeaderMobile({ items, logo, chat }: HeaderProps) {
                     >
                       <div className="overflow-hidden">
                         <div className="pb-3">
-                          {item.children!.map((child) => (
+                         {item.children!.map((child, index) => (
                             <Link
-                              key={child.href}
+                              key={`${child.href}-${index}`}
                               href={child.href}
                               onClick={close}
                               tabIndex={open && subOpen ? 0 : -1}

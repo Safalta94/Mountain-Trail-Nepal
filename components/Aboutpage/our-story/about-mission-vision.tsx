@@ -58,7 +58,7 @@ export function AboutMissionVisionSection({
                 >
                   <Image
                     src={item.icon}
-                    alt=""
+                    alt={`${item.eyebrow} icon`}
                     aria-hidden="true"
                     width={57}
                     height={51}

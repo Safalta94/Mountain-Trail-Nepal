@@ -23,7 +23,7 @@ export function BlogHeroSection({ hero = FALLBACK_HERO }: BlogHeroSectionProps) 
       <div className="service-hero__pattern">
         <Image
           src="/images/services/hero-pattern.svg"
-          alt=""
+          alt="hero-pattern"
           aria-hidden="true"
           width={342}
           height={342}

@@ -86,7 +86,7 @@ export function TeamGridSection({ team, id = "team" }: TeamGridSectionProps) {
                   ) : (
                     <Image
                       src={PLUS_ICON}
-                      alt=""
+                      alt="Plus icon"
                       aria-hidden="true"
                       width={14}
                       height={14}

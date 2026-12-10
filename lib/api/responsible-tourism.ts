@@ -35,22 +35,20 @@ export type ResponsibleTourismPlanet = {
   image_alt: string;
 };
 
-export type ResponsibleTourismTravelerGroup = {
-  type: "do" | "dont";
-  title: string;
-  items: {
-    title: string;
-    description: string;
-  }[];
-};
-
 export type ResponsibleTourismTraveler = {
   eyebrow: string;
   title: string[];
   description: string;
   image: string;
   image_alt: string;
-  groups: ResponsibleTourismTravelerGroup[];
+  groups: {
+    type: "do" | "dont";
+    title: string;
+    items: {
+      title: string;
+      description: string;
+    }[];
+  }[];
 };
 
 export type ResponsibleTourismPage = {

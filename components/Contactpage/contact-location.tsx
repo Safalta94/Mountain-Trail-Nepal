@@ -24,7 +24,7 @@ export function ContactLocationSection({
       <div className="location__pattern location__pattern--dots">
         <Image
           src="/images/contact/location-dots.svg"
-          alt=""
+          alt="location-dots"
           aria-hidden="true"
           width={433}
           height={433}
@@ -33,7 +33,7 @@ export function ContactLocationSection({
       <div className="location__pattern location__pattern--pin">
         <Image
           src="/images/contact/location-pin.svg"
-          alt=""
+          alt="location-pin"
           aria-hidden="true"
           width={568}
           height={565}
